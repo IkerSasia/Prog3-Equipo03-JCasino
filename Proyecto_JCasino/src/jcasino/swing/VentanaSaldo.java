@@ -150,14 +150,14 @@ public class VentanaSaldo extends JFrame{
 							int respuesta = JOptionPane.showConfirmDialog(VentanaSaldo.this, campoContrasenna, "Introduce tu contraseña", JOptionPane.OK_CANCEL_OPTION);
 							
 							if (respuesta == JOptionPane.OK_OPTION) {
-								String contrasenna = new String(campoContrasenna.getPassword());
+								String contrasenna = new String(campoContrasenna.getPassword());  //getPassword es un char
 								
 								if (contrasenna.equals(jugador.getContrasenna())) {
-									boolean retirado = jugador.retirarSaldo(cantidad);
+									boolean retirado = jugador.retirarSaldo(cantidad);  //Intenta retirar el saldo al jugador
 									
 									if (retirado) {
 										labelSaldo.setText("Saldo actual: " + jugador.getSaldo() + " €");
-										txtCantidad.setText("");
+										txtCantidad.setText("");  //Vaciar campo cantidad
 										
 										JOptionPane.showMessageDialog(VentanaSaldo.this, "Has retirado " + cantidad + " €");
 										
