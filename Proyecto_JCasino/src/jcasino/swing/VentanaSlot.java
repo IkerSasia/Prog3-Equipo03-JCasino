@@ -22,10 +22,11 @@ public class VentanaSlot extends JFrame {
 	
 	private static final long serialVersionUID = 1L;
 	private Slot slot;
+	
 	//3 JLabel independientes (uno para cada rodillo)
-	private JLabel labelRanura1;
-	private JLabel labelRanura2;
-	private JLabel labelRanura3;
+		private JLabel labelRanura1;
+		private JLabel labelRanura2;
+		private JLabel labelRanura3;
 	
 	
 	public VentanaSlot (Casino casino, Jugador jugador) {
