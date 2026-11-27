@@ -16,15 +16,16 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.JOptionPane;
 
+import jcasino.dominio.Casino;
 import jcasino.dominio.Jugador;
 
 public class VentanaSaldo extends JFrame{
 	
 	private static final long serialVersionUID = 1L;
 	
-	public VentanaSaldo(Jugador jugador) {
+	public VentanaSaldo(Casino casino, Jugador jugador) {
 		setTitle("Gestión de saldo");
-		setSize(400, 300);
+		setSize(450, 350);
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		
@@ -44,13 +45,13 @@ public class VentanaSaldo extends JFrame{
 		JButton botonRecargar = new JButton("Recargar");
 		botonRecargar.setBackground(colorBoton);
 		botonRecargar.setForeground(Color.WHITE);
-		botonRecargar.setFont(new Font("Sogoe UI", Font.PLAIN, 14));
+		botonRecargar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		botonRecargar.setFocusPainted(false);
 		
 		JButton botonRetirar = new JButton("Retirar");
 		botonRetirar.setBackground(colorBoton);
 		botonRetirar.setForeground(Color.WHITE);
-		botonRetirar.setFont(new Font("Sogoe UI", Font.PLAIN, 14));
+		botonRetirar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		botonRetirar.setFocusPainted(false);
 		
 		panelRecarga.add(labelCantidad);
@@ -179,11 +180,12 @@ public class VentanaSaldo extends JFrame{
 			}
 		});
 		
+		
 		botonVolver.addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				new VentanaMenuJuegos(jugador);
+				new VentanaMenuJuegos(casino, jugador);
 				dispose();
 			}
 		});

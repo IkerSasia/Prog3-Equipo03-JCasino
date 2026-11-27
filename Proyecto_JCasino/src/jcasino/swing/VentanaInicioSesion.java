@@ -15,26 +15,31 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+
+import jcasino.dominio.Casino;
+import jcasino.dominio.Jugador;
+import jcasino.dominio.Usuario;
 
 public class VentanaInicioSesion extends JFrame {
 	
 	private static final long serialVersionUID = 1L;
 
 
-	public VentanaInicioSesion() {
+	public VentanaInicioSesion(Casino casino) {
 		// Creamos la ventana
 		setTitle("Inicio de Sesión");
-		setSize(400, 300);
+		setSize(450, 350);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLocationRelativeTo(null); 
 		
 		// Personalización de la ventana
 		Color colorFondo = new Color(30, 30, 30);
 		Color colorTexto = Color.WHITE;
-		Font fuenteTitulo = new Font("Segoe UI", Font.BOLD, 14);
+		Font fuenteTitulo = new Font("Segoe UI", Font.BOLD, 20);
 		Font fuenteCajas = new Font("Segoe UI", Font.PLAIN, 14);
 		
 		
@@ -98,12 +103,16 @@ public class VentanaInicioSesion extends JFrame {
 		botonRegistrarse.setBackground(new Color(46, 139, 87));
 		botonRegistrarse.setForeground(Color.WHITE);
 		
+		Font fuenteBotones = new Font("Segoe UI", Font.BOLD, 14);
+		botonInicioSesion.setFont(fuenteBotones);
+		botonRegistrarse.setFont(fuenteBotones);
+		
 		// Boton registarse nos lleve a la ventana de registrarse
 		botonRegistrarse.addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				VentanaRegistro ventanaSingUp = new VentanaRegistro();
+				VentanaRegistro ventanaSingUp = new VentanaRegistro(casino);
 				ventanaSingUp.setVisible(true); // Aparece la ventana de log In
 				dispose(); // Destruye la ventana de inicio de sesion 
 				
@@ -114,8 +123,24 @@ public class VentanaInicioSesion extends JFrame {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				new VentanaMenuJuegos().setVisible(true);
-				dispose();
+				String usuario = txtUsuario.getText().trim();
+				String contrasenna = new String(txtContrasenna.getPassword());
+				
+				if (usuario.isEmpty() || contrasenna.isEmpty()) {
+					JOptionPane.showMessageDialog(VentanaInicioSesion.this, "Rellena usuario y contraseña");
+					return;
+				}
+				Usuario u = casino.iniciarSesion(usuario, contrasenna);
+				
+				if (u == null) {
+					JOptionPane.showMessageDialog(VentanaInicioSesion.this, "Usuario o contraseña incorrectos");
+				}else if(u instanceof Jugador){
+					new VentanaMenuJuegos(casino, (Jugador) u);
+					dispose();
+				}else {
+					new VentanaAdmin(casino);
+					dispose();
+				}
 			}
 		});
 		
@@ -130,8 +155,4 @@ public class VentanaInicioSesion extends JFrame {
 		
 	}
 
-	
-	public static void main(String[] args) {
-		new VentanaInicioSesion();
-	}
 }
