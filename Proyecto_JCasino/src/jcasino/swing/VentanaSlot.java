@@ -7,6 +7,7 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Random;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -25,6 +26,8 @@ public class VentanaSlot extends JFrame {
 	
 	private static final long serialVersionUID = 1L;
 	private Slot slot;
+	private boolean girando = false; // Evita iniciar otro hilo mientras esta girando
+	private Random random = new Random(); // Para ir cambiando las imagenes durante la tirada
 	
 	//3 JLabel independientes (uno para cada rodillo), en vez del texto
 		private JLabel labelRanura1;
@@ -54,11 +57,10 @@ public class VentanaSlot extends JFrame {
 		Color colorTexto = Color.WHITE;
 		Font fuenteTitulo = new Font("Segoe UI", Font.BOLD, 20);
 
-		
 		//Borramos la fuente slot pq ya no hay numeros, ahora son imagenes
 		Font fuenteBotones = new Font("Segoe UI", Font.PLAIN, 14);
 
-		Font fuenteSlot = new Font("Segoe UI", Font.BOLD, 30);
+		
 		
 		
 		// PANEL SUPERIOR - TITULO:
