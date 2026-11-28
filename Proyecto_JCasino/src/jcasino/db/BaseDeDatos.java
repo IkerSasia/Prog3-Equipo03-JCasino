@@ -50,5 +50,10 @@ public class BaseDeDatos {
 	            + "FOREIGN KEY (usuario_id) REFERENCES usuarios(id)"
 	            + ");";
 		
+		try (Statement stat = conn.createStatement()) {
+		    stat.executeUpdate(sqlUsuarios);
+		    stat.executeUpdate(sqlMovimientos);
+		}
+		
 	}
 }
