@@ -24,6 +24,18 @@ public class BaseDeDatos {
 	// Creacion de las tablas
 	
 	public void crearTablas() throws SQLException {
-		
+		String sqlUsuarios = "CREATE TABLE IF NOT EXISTS usuarios (" 
+				+ "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+				+ "nombre_usuario TEXT NOT NULL UNIQUE, "
+				+ "nombre TEXT NOT NULL, "
+				+ "apellidos TEXT, "
+	            + "edad INTEGER, "
+	            + "genero TEXT, "
+	            + "telefono TEXT, "
+	            + "correo TEXT, "
+	            + "contrasenna TEXT NOT NULL, "
+	            + "dni TEXT, "
+	            + "saldo REAL NOT NULL DEFAULT 0"
+	            + ");";
 	}
 }
