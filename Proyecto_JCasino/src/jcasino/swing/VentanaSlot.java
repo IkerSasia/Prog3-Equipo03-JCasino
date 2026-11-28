@@ -172,9 +172,39 @@ public class VentanaSlot extends JFrame {
 			@Override
 			//Colocamos el valor aleatorio a las 3 ranuras de la Slot
 			public void actionPerformed(ActionEvent e) {
+				
+					if (girando) { // Si ya está girando, salimos del método sin abrir el menú ni cerrar la ventana
+						return;
+					}
+				
 				try {
 					double apuesta = Double.parseDouble(txtApuesta.getText().trim());
 					double premio = slot.jugar(apuesta, jugador);
+					
+					girando = true; // Marcamos que empieza el giro
+					botonGirar.setEnabled(false); // Deshabilitamos el botón de girar para que no se pulse mientras dura la animación
+					botonVolver.setEnabled(false); // Deshabilitamos el botón de volver para que no se pulse mientras dura la animación
+					
+					//
+					Thread hiloGiro = new Thread(new Runnable() {
+						
+						@Override
+						public void run() {
+							try {
+								
+								
+								
+								
+								
+							} catch (Exception e2) {
+								// TODO: handle exception
+							}
+							
+						}
+					};
+					
+					
+					
 					
 					// En vez de cambiar el texto con setText("[1] - [1] - [1]"), actualizamos los 3 iconos con los números que salieron
 					actualizarImagenes(slot.getRanura1(), slot.getRanura2(), slot.getRanura3());
