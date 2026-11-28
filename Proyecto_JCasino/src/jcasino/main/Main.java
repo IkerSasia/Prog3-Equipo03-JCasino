@@ -26,6 +26,17 @@ public class Main {
 			bd.crearTablas();
 			System.out.println("Tablas creadas correctamente");
 			
+			Jugador usuarioPrueba = new Jugador (
+			        "iker", "Iker", "Sasia", 22,
+			        "Masculino", "600123456",
+			        "iker@jcasino.com", "1234"
+			);
+			
+			// Para comprobar si se inserta correctamente
+			int filas = bd.insertarUsuario(usuarioPrueba);
+			System.out.println("Usuarios insertados: " + filas);
+				
+			
 			bd.desconectar();
 			System.out.println("Conexión cerrada correctamente");
 		}
