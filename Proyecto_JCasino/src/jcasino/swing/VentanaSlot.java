@@ -3,10 +3,13 @@ package jcasino.swing;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -23,11 +26,21 @@ public class VentanaSlot extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private Slot slot;
 	
-	//3 JLabel independientes (uno para cada rodillo)
+	//3 JLabel independientes (uno para cada rodillo), en vez del texto
 		private JLabel labelRanura1;
 		private JLabel labelRanura2;
 		private JLabel labelRanura3;
 	
+	// Array que asocia cada número del 1 al 7 que genera Slot con su archivo de imagen correspondiente
+	private static final String[] ARCHIVOS_IMAGENES = {
+				"bar.png",      // Posición 0 -> valor 1
+				"sandia.png",   // Posición 1 -> valor 2
+				"uva.png",      // Posición 2 -> valor 3
+				"toro.png",     // Posición 3 -> valor 4
+				"diamante.png", // Posición 4 -> valor 5
+				"corazon.png",  // Posición 5 -> valor 6
+				"siete.png"     // Posición 6 -> valor 7 (Jackpot)
+	};
 	
 	public VentanaSlot (Casino casino, Jugador jugador) {
 		this.slot = casino.getSlot();
@@ -42,7 +55,8 @@ public class VentanaSlot extends JFrame {
 		Color colorBotonAccion = new Color(40, 120, 80); // Verde para girar
 		Color colorBotonRojo = new Color(180, 50, 50); // Para volver
 		Font fuenteTitulo = new Font("Segoe UI", Font.BOLD, 20);
-		Font fuenteSlot = new Font("Segoe UI", Font.BOLD, 30);
+		
+		//Borramos la fuente slot pq ya no hay numeros, ahora son imagenes
 		Font fuenteBotones = new Font("Segoe UI", Font.PLAIN, 14);
 		
 		// PANEL SUPERIOR - TITULO:
@@ -69,12 +83,25 @@ public class VentanaSlot extends JFrame {
 		panelCentro.setBorder(BorderFactory.createEmptyBorder(20,40,20,40));
 		panelCentro.setLayout(new BorderLayout());
 		
-		JLabel labelRodillos = new JLabel("[1] - [1] - [1]", JLabel.CENTER);
-		labelRodillos.setFont(fuenteSlot);
-		labelRodillos.setForeground(Color.YELLOW);
-		labelRodillos.setBorder(BorderFactory.createLineBorder(new Color(80, 80, 80), 2));
+		//Creamos un panel con GridLayout (1 fila, 3 columnas, 15 de separación) para contener las 3 imágenes
+		JPanel panelRodillos = new JPanel(new GridLayout(1, 3, 15, 0));
+		panelRodillos.setBackground(colorFondo);
+		panelRodillos.setBorder(BorderFactory.createLineBorder(new Color(80, 80, 80), 2)); // Mantenemos el borde gris 
 		
-		panelCentro.add(labelRodillos, BorderLayout.CENTER);
+		panelCentro.add(panelRodillos, BorderLayout.CENTER);
+		add(panelCentro, BorderLayout.CENTER);
+		
+		// Inicializamos los 3 JLabel usando el método auxiliar crearLabelRanura() y los añadimos al panel
+		labelRanura1 = crearLabelRanura();
+		labelRanura2 = crearLabelRanura();
+		labelRanura3 = crearLabelRanura();
+				
+		panelRodillos.add(labelRanura1);
+		panelRodillos.add(labelRanura2);
+		panelRodillos.add(labelRanura3);
+				
+		// Añadimos panelRodillos (con las 3 imágenes) al centro en lugar de la etiqueta de texto antigua
+		panelCentro.add(panelRodillos, BorderLayout.CENTER);
 		add(panelCentro, BorderLayout.CENTER);
 		
 		//Sub-panel para introducir la cantidad de apuesta
@@ -118,6 +145,9 @@ public class VentanaSlot extends JFrame {
 		panelInferior.add(botonGirar);
 		panelInferior.add(botonVolver);
 		add(panelInferior, BorderLayout.SOUTH);
+		
+		//Cargamos 3 imágenes iniciales (1=bar, 2=sandia, 3=uva) nada más abrir la ventana
+		actualizarImagenes(1, 2, 3);
 
 		
 		// ACCIONES DE LOS BOTONES
@@ -142,9 +172,8 @@ public class VentanaSlot extends JFrame {
 					double apuesta = Double.parseDouble(txtApuesta.getText().trim());
 					double premio = slot.jugar(apuesta, jugador);
 					
-					labelRodillos.setText(
-							"[ " + slot.getRanura1() + " ] - [ " + slot.getRanura2() + " ] - [ " + slot.getRanura3() + " ]"
-					);
+					// En vez de cambiar el texto con setText("[1] - [1] - [1]"), actualizamos los 3 iconos con los números que salieron
+					actualizarImagenes(slot.getRanura1(), slot.getRanura2(), slot.getRanura3());
 					labelSaldo.setText("Saldo actual: " + jugador.getSaldo() + " €");
 					
 					if (slot.esJackpot()) {
@@ -164,4 +193,25 @@ public class VentanaSlot extends JFrame {
 		});
 		setVisible(true);
 	}
-}
+	// Creamos cada casilla del rodillo centrada y con fondo oscuro para que resalten las imagenes
+		private JLabel crearLabelRanura() {
+			JLabel label = new JLabel("", JLabel.CENTER);
+			label.setOpaque(true);
+			label.setBackground(new Color(30, 30, 30));
+			return label;
+		}
+		
+		// CAMBIO (MÉTODO NUEVO): Recibe los 3 números de la tirada (1..7) y actualiza el icono de cada JLabel
+		private void actualizarImagenes(int r1, int r2, int r3) {
+			labelRanura1.setIcon(cargarIcono(r1));
+			labelRanura2.setIcon(cargarIcono(r2));
+			labelRanura3.setIcon(cargarIcono(r3));
+		}
+		
+		// CAMBIO (MÉTODO NUEVO): Busca la imagen en "img/slot/", comprueba que exista y la redimensiona a 110x110 píxeles
+		private ImageIcon cargarIcono(int valor) {
+		    return new ImageIcon("imag/" + ARCHIVOS_IMAGENES[valor - 1]);
+		}
+		}
+	
+

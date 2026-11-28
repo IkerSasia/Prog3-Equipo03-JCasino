@@ -22,7 +22,7 @@ public class Main {
 	}
 	
 	private static void cargarDatosPrueba(Casino casino) {
-		Jugador jugador1 = new Jugador("iker", "Iker", "Sasia", 22, "Masculino", "600123456", "iker@jcasino.com", "1234");
+		Jugador jugador1 = new Jugador("iker", "Iker", "Sasia", 22, "Femenino", "600123456", "iker@jcasino.com", "1234");
 		jugador1.recargarSaldo(200);
 		
 		casino.registrarUsuarios(jugador1);
