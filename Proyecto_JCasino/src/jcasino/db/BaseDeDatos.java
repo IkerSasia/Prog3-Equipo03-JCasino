@@ -69,7 +69,18 @@ public class BaseDeDatos {
 				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 		
 		try (PreparedStatement stat = conn.prepareStatement(plantilla)) {
-			
+			stat.setString(1, jugador.getNombreUsuario());
+		    stat.setString(2, jugador.getNombre());
+		    stat.setString(3, jugador.getApellidos());
+	        stat.setInt(4, jugador.getEdad());
+	        stat.setString(5, jugador.getGenero());
+	        stat.setString(6, jugador.getTelefono());
+	        stat.setString(7, jugador.getCorreo());
+	        stat.setString(8, jugador.getContrasenna());
+	        stat.setString(9, jugador.getDni());
+	        stat.setDouble(10, jugador.getSaldo());
+
+	        return stat.executeUpdate();
 		}
 	}
 }
