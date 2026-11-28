@@ -37,5 +37,18 @@ public class BaseDeDatos {
 	            + "dni TEXT, "
 	            + "saldo REAL NOT NULL DEFAULT 0"
 	            + ");";
+		
+		String sqlMovimientos = "CREATE TABLA IF NOT EXISTS movimientos ("
+				+ "id INTEGER PRIMARY KEY AUTOINCREMENT ,"
+				+ "usuario_id INTEGER NOT NULL, "
+	            + "fecha TEXT NOT NULL, "
+	            + "tipo TEXT NOT NULL, "
+	            + "juego TEXT, "
+	            + "importe REAL NOT NULL, "
+	            + "saldo_posterior REAL NOT NULL, "
+	            + "detalle TEXT, "
+	            + "FOREIGN KEY (usuario_id) REFERENCES usuarios(id)"
+	            + ");";
+		
 	}
 }
