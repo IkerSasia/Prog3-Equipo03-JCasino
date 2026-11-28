@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.PreparedStatement;
+import jcasino.dominio.Jugador;
 
 public class BaseDeDatos {
 	private Connection conn;
@@ -55,5 +57,19 @@ public class BaseDeDatos {
 		    stat.executeUpdate(sqlMovimientos);
 		}
 		
+	}
+	
+	// INSERTAR USUARIOS
+	
+	public int insertarUsuario(Jugador jugador) throws SQLException{
+		
+		String plantilla = "INSERT INTO usuarios "
+				+ "(nombre_usuario, nombre, apellidos, edad, genero, "
+	            + "telefono, correo, contrasenna, dni, saldo) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+		
+		try (PreparedStatement stat = conn.prepareStatement(plantilla)) {
+			
+		}
 	}
 }
