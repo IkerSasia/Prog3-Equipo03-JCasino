@@ -15,7 +15,7 @@ public class Main {
 
 	public static void main(String[] args) {
 		
-BaseDeDatos bd = new BaseDeDatos();
+		BaseDeDatos bd = new BaseDeDatos();
 		
 		
 		// Try and catch para comprobar que se establece correctamente la conexión y tratar errores 
