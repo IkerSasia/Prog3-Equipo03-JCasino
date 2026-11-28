@@ -23,6 +23,9 @@ public class Main {
 			bd.conectar();
 			System.out.println("Conexión establecida correctamente");
 			
+			bd.crearTablas();
+			System.out.println("Tablas creadas correctamente");
+			
 			bd.desconectar();
 			System.out.println("Conexión cerrada correctamente");
 		}
