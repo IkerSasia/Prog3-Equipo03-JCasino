@@ -40,7 +40,7 @@ public class BaseDeDatos {
 	            + "saldo REAL NOT NULL DEFAULT 0"
 	            + ");";
 		
-		String sqlMovimientos = "CREATE TABLA IF NOT EXISTS movimientos ("
+		String sqlMovimientos = "CREATE TABLE IF NOT EXISTS movimientos ("
 				+ "id INTEGER PRIMARY KEY AUTOINCREMENT ,"
 				+ "usuario_id INTEGER NOT NULL, "
 	            + "fecha TEXT NOT NULL, "
