@@ -17,6 +17,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 
 import jcasino.dominio.Casino;
 import jcasino.dominio.Jugador;
@@ -185,36 +186,61 @@ public class VentanaSlot extends JFrame {
 					botonGirar.setEnabled(false); // Deshabilitamos el botón de girar para que no se pulse mientras dura la animación
 					botonVolver.setEnabled(false); // Deshabilitamos el botón de volver para que no se pulse mientras dura la animación
 					
-					//
+					
 					Thread hiloGiro = new Thread(new Runnable() {
 						
 						@Override
 						public void run() {
 							try {
+								final int r1 = random.nextInt(7) +1; //símbolo temporal aleatorio del 1 al 7 para la primera ranura
+								final int r2 =random.nextInt(7) +1;//símbolo temporal aleatorio del 1 al 7 para la segunda ranura
+								final int r3 = random.nextInt(7) +1; //símbolo temporal aleatorio del 1 al 7 para la tercera ranura
 								
 								
+								SwingUtilities.invokeLater(new Runnable() {
+									
+									@Override
+									public void run() {
+										// Cambiamos las 3 imágenes de la ventana por los valores aleatorios de este paso
+										actualizarImagenes(r1, r2, r3);
+									}
+								});
 								
+								Thread.sleep(250);
 								
-								
-							} catch (Exception e2) {
-								// TODO: handle exception
+							// Si otro hilo interrumpe a hiloGiro durante Thread.sleep:
+							} catch (InterruptedException ex) {
+								Thread.currentThread().interrupt();
 							}
+							// Una vez acabado el bucle de giro, volvemos al EDT para mostrar el resultado definitivo
+							SwingUtilities.invokeLater(new Runnable() {
+								
+								@Override
+								public void run() {
+									// En vez de cambiar el texto con setText("[1] - [1] - [1]"), actualizamos los 3 iconos con los números que salieron
+									actualizarImagenes(slot.getRanura1(), slot.getRanura2(), slot.getRanura3());
+									labelSaldo.setText("Saldo actual: " + jugador.getSaldo() + " €");
+									
+									if (slot.esJackpot()) {
+										JOptionPane.showMessageDialog(VentanaSlot.this, "¡JACKPOT! Has ganado "+premio+"€");
+									}else if(premio > 0) {
+										JOptionPane.showMessageDialog(VentanaSlot.this, "¡PREMIO! Has ganado "+premio+"€");
+									}
+									girando = false;
+									botonGirar.setEnabled(true); // Volvemos a habilitar el botón de girar para permitir nuevas tiradas
+									botonVolver.setEnabled(true);// Volvemos a habilitar el botón de volver para permitir nuevas tiradas
+									
+								}
+							});
 							
 						}
-					};
+					});
+					hiloGiro.start();
 					
 					
 					
 					
-					// En vez de cambiar el texto con setText("[1] - [1] - [1]"), actualizamos los 3 iconos con los números que salieron
-					actualizarImagenes(slot.getRanura1(), slot.getRanura2(), slot.getRanura3());
-					labelSaldo.setText("Saldo actual: " + jugador.getSaldo() + " €");
 					
-					if (slot.esJackpot()) {
-						JOptionPane.showMessageDialog(VentanaSlot.this, "¡JACKPOT! Has ganado "+premio+"€");
-					}else if(premio > 0) {
-						JOptionPane.showMessageDialog(VentanaSlot.this, "¡PREMIO! Has ganado "+premio+"€");
-					}
 					
 				} catch (NumberFormatException e2) {
 					JOptionPane.showMessageDialog(VentanaSlot.this, "Introduce una cantidad valida");
