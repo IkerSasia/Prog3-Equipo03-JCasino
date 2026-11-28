@@ -214,6 +214,6 @@ public class VentanaSlot extends JFrame {
 		private ImageIcon cargarIcono(int valor) {
 		    return new ImageIcon("imag/" + ARCHIVOS_IMAGENES[valor - 1]);
 		}
-	}
+}
 	
 
