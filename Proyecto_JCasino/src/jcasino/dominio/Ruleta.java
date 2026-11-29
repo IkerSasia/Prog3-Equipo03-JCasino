@@ -77,6 +77,18 @@ public class Ruleta extends Juego{
 		return 0;
 	}
 	
+	public double calcularCosteTotal(double cantidad) {
+        if (!numerosApostados.isEmpty()) {
+            return cantidad * numerosApostados.size();
+        }
+
+        if (!colorApostado.isEmpty()) {
+            return cantidad;
+        }
+
+        return 0;
+    }
+	
 	
 
 	//--------------------------------------------------------------//
