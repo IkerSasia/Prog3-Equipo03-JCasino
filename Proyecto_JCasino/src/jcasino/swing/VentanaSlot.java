@@ -94,7 +94,7 @@ public class VentanaSlot extends JFrame {
 		
 		//Creamos un panel con GridLayout (1 fila, 3 columnas, 15 de separación) para contener las 3 imágenes
 		JPanel panelRodillos = new JPanel(new GridLayout(1, 3, 15, 0));
-		panelRodillos.setPreferredSize(new Dimension(440, 115));		
+		panelRodillos.setPreferredSize(new Dimension(370, 100));		
 		panelRodillos.setBackground(colorFondo);
 		panelRodillos.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
 		
@@ -111,7 +111,7 @@ public class VentanaSlot extends JFrame {
 		panelRodillos.add(labelRanura3);
 		
 		
-		JPanel contenedorRodillos = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 5));
+		JPanel contenedorRodillos = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 40));
 		contenedorRodillos.setBackground(colorFondo);
 		contenedorRodillos.add(panelRodillos);
 
@@ -314,6 +314,10 @@ public class VentanaSlot extends JFrame {
 	// Creamos cada casilla del rodillo centrada y con fondo oscuro para que resalten las imagenes
 		private JLabel crearLabelRanura() {
 			JLabel label = new JLabel("", JLabel.CENTER);
+			Dimension tamCasilla = new Dimension(120, 90);
+			label.setPreferredSize(tamCasilla);
+			label.setMinimumSize(tamCasilla);
+			label.setMaximumSize(tamCasilla);
 			label.setOpaque(true);
 			label.setBackground(Color.WHITE);
 	
@@ -324,13 +328,13 @@ public class VentanaSlot extends JFrame {
 		private void actualizarImagenes(int r1, int r2, int r3) {
 			labelRanura1.setIcon(cargarIcono(r1));
 			labelRanura2.setIcon(cargarIcono(r2));
-			labelRanura3.setIcon(cargarIcono(r3));
+			labelRanura3.setIcon(cargarIcono(r3));	
 		}
 		
-		// Busca la imagen en "img/slot/", comprueba que exista y la redimensiona a 110x110 píxeles
+		// Busca la imagen en "img/slot/", comprueba que exista 
 		private ImageIcon cargarIcono(int valor) {
 			ImageIcon original = new ImageIcon("imag/" + ARCHIVOS_IMAGENES[valor - 1]);
-			Image escalada = original.getImage().getScaledInstance(90, 75, Image.SCALE_SMOOTH);
+			Image escalada = original.getImage().getScaledInstance(75, 65, Image.SCALE_SMOOTH);
 			return new ImageIcon(escalada);
 		}
 }
