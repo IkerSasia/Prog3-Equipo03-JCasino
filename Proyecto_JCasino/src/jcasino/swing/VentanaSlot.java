@@ -129,7 +129,7 @@ public class VentanaSlot extends JFrame {
 			@Override
 			public boolean isCellEditable(int row, int column) {
 				
-				return false; //Evita que el jugador edite las celdas de premios
+				return false; //Evita que el jugador edite las celdas de premios al hacer doble click
 			}
 			
 			
