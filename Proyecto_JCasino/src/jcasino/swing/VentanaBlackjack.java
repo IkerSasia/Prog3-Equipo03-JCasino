@@ -216,7 +216,7 @@ public class VentanaBlackjack extends JFrame{
 			}
 		});
 		
-		// Acción para Plantarse (con hilo para que el crupier robe carta a carta)
+		// Acción para Plantarse (con hilo para que el crupier robe de carta en carta)
 			botonPlantarse.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
