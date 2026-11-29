@@ -189,4 +189,19 @@ public class BaseDeDatos {
 		        return stat.executeUpdate();
 		}
 	}
+	
+	// Metodo para borrar usuarios 
+	
+	public int borrarUsuario(String nombreUsuario) throws SQLException {
+		String plantilla = "DELETE FROM usuarios "
+	            + "WHERE nombre_usuario = ? AND tipo = 'JUGADOR' "
+	            + "AND id NOT IN (SELECT usuario_id FROM movimientos)";
+		
+		try (PreparedStatement stat = conn.prepareStatement(plantilla)) {
+
+	        stat.setString(1, nombreUsuario);
+
+	        return stat.executeUpdate();
+	    }
+	}
 }
