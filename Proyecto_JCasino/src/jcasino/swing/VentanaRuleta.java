@@ -20,6 +20,8 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.TitledBorder;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 import jcasino.dominio.Casino;
 import jcasino.dominio.Jugador;
@@ -37,7 +39,7 @@ public class VentanaRuleta extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private Ruleta ruleta;
 	private JTable tablaNumeros;
-	// Mostrar cantidad total a apostar 
+	// Mostrar cantidad total a apostar
 	private JTextField txtCantidad;
 	private JLabel labelCosteTotal;
 
@@ -97,10 +99,32 @@ public class VentanaRuleta extends JFrame {
 		JLabel labelCantidad = new JLabel("Cantidad a apostar(€):");
 		labelCantidad.setForeground(colorTexto);
 		labelCantidad.setFont(fuenteNormal);
-		JTextField txtCantidad = new JTextField(10); // Ancho de columna de 10
+		txtCantidad = new JTextField(10);
 
+		labelCosteTotal = new JLabel("Total apostado: 0.00 €");
+		labelCosteTotal.setForeground(colorTexto);
+		labelCosteTotal.setFont(fuenteNormal);
+
+		txtCantidad.getDocument().addDocumentListener(new DocumentListener() {
+
+			@Override
+			public void insertUpdate(DocumentEvent e) {
+				actualizarCosteTotal();
+			}
+
+			@Override
+			public void removeUpdate(DocumentEvent e) {
+				actualizarCosteTotal();
+			}
+
+			@Override
+			public void changedUpdate(DocumentEvent e) {
+				actualizarCosteTotal();
+			}
+		});
 		panelCantidad.add(labelCantidad);
 		panelCantidad.add(txtCantidad);
+		panelCantidad.add(labelCosteTotal);
 
 		// Fila 2: Botones de seleccion de color
 		JPanel panelBotonesApuesta = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
@@ -119,6 +143,7 @@ public class VentanaRuleta extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				ruleta.setColorApostado("ROJO");
 				tablaNumeros.repaint(); // repintamos para que se quite lo amarillo al seleccionar color
+				actualizarCosteTotal();
 			}
 		});
 
@@ -135,6 +160,7 @@ public class VentanaRuleta extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				ruleta.setColorApostado("NEGRO");
 				tablaNumeros.repaint(); // repintamos para que se quite lo amarillo al seleccionar color
+				actualizarCosteTotal();
 			}
 		});
 
@@ -151,6 +177,7 @@ public class VentanaRuleta extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				ruleta.setColorApostado("VERDE");
 				tablaNumeros.repaint(); // repintamos para que se quite lo amarillo al seleccionar color
+				actualizarCosteTotal();
 			}
 		});
 
@@ -237,6 +264,22 @@ public class VentanaRuleta extends JFrame {
 	}
 
 	// Contenido entrega 2
+	private void actualizarCosteTotal() {
+		try {
+			double cantidad = Double.parseDouble(txtCantidad.getText().trim()); // Convertimos el texto a numeros
+
+			if (!Double.isFinite(cantidad) || cantidad <= 0) { // Cantidad incorrecta, no mostramos la cantidad total
+				labelCosteTotal.setText("Total apostado: —");
+				return;
+			}
+
+			double total = ruleta.calcularCosteTotal(cantidad);
+			labelCosteTotal.setText(String.format("Total apostado: %.2f €", total)); // Calculamos el coste
+
+		} catch (NumberFormatException e) {
+			labelCosteTotal.setText("Total apostado: —");
+		}
+	}
 
 	private JScrollPane crearTablaNumeros() {
 		Object[][] datos = new Object[3][13]; // 3 filas, 13columnas
@@ -290,6 +333,7 @@ public class VentanaRuleta extends JFrame {
 					// Actualizamos la tabla con las selecciones guardas
 					ruleta.seleccionarNumero(numero);
 					tablaNumeros.repaint();
+					actualizarCosteTotal();
 				}
 			}
 		});
