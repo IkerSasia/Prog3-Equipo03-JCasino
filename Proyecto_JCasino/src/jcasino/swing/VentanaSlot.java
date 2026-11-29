@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Random;
@@ -21,6 +22,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
+import java.awt.FlowLayout;
 
 import jcasino.dominio.Casino;
 import jcasino.dominio.Jugador;
@@ -92,12 +94,12 @@ public class VentanaSlot extends JFrame {
 		
 		//Creamos un panel con GridLayout (1 fila, 3 columnas, 15 de separación) para contener las 3 imágenes
 		JPanel panelRodillos = new JPanel(new GridLayout(1, 3, 15, 0));
+		panelRodillos.setPreferredSize(new Dimension(440, 115));		
 		panelRodillos.setBackground(colorFondo);
 		panelRodillos.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
 		
 		
-		panelCentro.add(panelRodillos, BorderLayout.CENTER);
-		add(panelCentro, BorderLayout.CENTER);
+		
 		
 		// Inicializamos los 3 JLabel usando el método auxiliar crearLabelRanura() y los añadimos al panel
 		labelRanura1 = crearLabelRanura();
@@ -107,10 +109,17 @@ public class VentanaSlot extends JFrame {
 		panelRodillos.add(labelRanura1);
 		panelRodillos.add(labelRanura2);
 		panelRodillos.add(labelRanura3);
-				
-		// Añadimos panelRodillos (con las 3 imágenes) al centro en lugar de la etiqueta de texto antigua
-		panelCentro.add(panelRodillos, BorderLayout.CENTER);
+		
+		
+		JPanel contenedorRodillos = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 5));
+		contenedorRodillos.setBackground(colorFondo);
+		contenedorRodillos.add(panelRodillos);
+
+		panelCentro.add(contenedorRodillos, BorderLayout.CENTER);
 		add(panelCentro, BorderLayout.CENTER);
+		
+	
+		
 		
 		
 		//Creacion de una jtable para añadir las combinaciones y sus premios posibles
@@ -119,7 +128,7 @@ public class VentanaSlot extends JFrame {
 		Object [][] filas = {
 				{"7-7-7", "Jackpot", "x50 apuesta"},
 				{"Diamante x3", "Triple", "x20 apuesta"},
-				{"Corazon x3", "Triple", "x15 puesta"},
+				{"Corazon x3", "Triple", "x15 apuesta"},
 				{"Toro x3", "Triple", "x10 apuesta"},
 				{"Uva x3", "Triple", "x8 apuesta"},
 				{"Sandia x3", "Triple", "x6 apuesta"},
@@ -158,18 +167,6 @@ public class VentanaSlot extends JFrame {
 		add(scrollTabla, BorderLayout.EAST);
 		//viewport del JScrollPane oscuro para evitar el hueco claro debajo de las filas del JTable
 		scrollTabla.getViewport().setBackground(new Color(35, 35, 35));
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
 		
 		
 		
@@ -270,7 +267,7 @@ public class VentanaSlot extends JFrame {
 									}
 								});
 								
-								Thread.sleep(250);
+								Thread.sleep(90);
 								
 							// Si otro hilo interrumpe a hiloGiro durante Thread.sleep:
 							} catch (InterruptedException ex) {
@@ -332,7 +329,9 @@ public class VentanaSlot extends JFrame {
 		
 		// Busca la imagen en "img/slot/", comprueba que exista y la redimensiona a 110x110 píxeles
 		private ImageIcon cargarIcono(int valor) {
-		    return new ImageIcon("imag/" + ARCHIVOS_IMAGENES[valor - 1]);
+			ImageIcon original = new ImageIcon("imag/" + ARCHIVOS_IMAGENES[valor - 1]);
+			Image escalada = original.getImage().getScaledInstance(90, 75, Image.SCALE_SMOOTH);
+			return new ImageIcon(escalada);
 		}
 }
 	
