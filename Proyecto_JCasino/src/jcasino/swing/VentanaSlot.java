@@ -4,7 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridLayout;
-import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Random;
@@ -63,7 +62,6 @@ public class VentanaSlot extends JFrame {
 
 		
 		
-		
 		// PANEL SUPERIOR - TITULO:
 		JPanel panelSuperior = new JPanel();
 		panelSuperior.setBackground(colorFondo);
@@ -108,6 +106,42 @@ public class VentanaSlot extends JFrame {
 		// Añadimos panelRodillos (con las 3 imágenes) al centro en lugar de la etiqueta de texto antigua
 		panelCentro.add(panelRodillos, BorderLayout.CENTER);
 		add(panelCentro, BorderLayout.CENTER);
+		
+		
+		//Creacion de una jtable para añadir las combinaciones y sus premios posibles
+		
+		String[] columnas = {"Combinacion", "Tipo", "Premio"};
+		Object [][] filas = {
+				{"7-7-7", "Jackpot", "x50 apuesta"},
+				{"Diamante x3", "Triple", "x20 apuesta"},
+				{"Corazon x3", "Triple", "x15 puesta"},
+				{"Toro x3", "Triple", "x10 apuesta"},
+				{"Uva x3", "Triple", "x8 apuesta"},
+				{"Sandia x3", "Triple", "x6 apuesta"},
+				{"BAR x3", "Triple", "x5 apuesta"},
+				{"Pareja igual", "Doble", "x2 apuesta"}
+		};
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		
 		//Sub-panel para introducir la cantidad de apuesta
 		
@@ -237,10 +271,7 @@ public class VentanaSlot extends JFrame {
 					});
 					hiloGiro.start();
 					
-					
-					
-					
-					
+			
 					
 				} catch (NumberFormatException e2) {
 					JOptionPane.showMessageDialog(VentanaSlot.this, "Introduce una cantidad valida");
@@ -261,14 +292,14 @@ public class VentanaSlot extends JFrame {
 			return label;
 		}
 		
-		// CAMBIO (MÉTODO NUEVO): Recibe los 3 números de la tirada (1..7) y actualiza el icono de cada JLabel
+		// Recibe los 3 números de la tirada (1..7) y actualiza el icono de cada JLabel
 		private void actualizarImagenes(int r1, int r2, int r3) {
 			labelRanura1.setIcon(cargarIcono(r1));
 			labelRanura2.setIcon(cargarIcono(r2));
 			labelRanura3.setIcon(cargarIcono(r3));
 		}
 		
-		// CAMBIO (MÉTODO NUEVO): Busca la imagen en "img/slot/", comprueba que exista y la redimensiona a 110x110 píxeles
+		// Busca la imagen en "img/slot/", comprueba que exista y la redimensiona a 110x110 píxeles
 		private ImageIcon cargarIcono(int valor) {
 		    return new ImageIcon("imag/" + ARCHIVOS_IMAGENES[valor - 1]);
 		}
