@@ -25,7 +25,16 @@ public class Main {
 			
 			bd.crearTablas();
 			System.out.println("Tablas creadas correctamente");
-		
+			
+			Administrador adminPrueba = new Administrador(
+			        "admin", "Admin", "Casino", 30,
+			        "Masculino", "600000000",
+			        "admin@jcasino.com", "admin"
+			);
+
+			int filasAdmin = bd.insertarAdministrador(adminPrueba);
+
+			System.out.println("Administradores insertados: " + filasAdmin);
 			
 			bd.desconectar();
 			System.out.println("Conexión cerrada correctamente");
