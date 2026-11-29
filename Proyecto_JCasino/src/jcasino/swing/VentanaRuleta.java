@@ -1,6 +1,7 @@
 package jcasino.swing;
 
 import java.awt.BorderLayout;
+
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -23,11 +24,15 @@ import javax.swing.border.TitledBorder;
 import jcasino.dominio.Casino;
 import jcasino.dominio.Jugador;
 import jcasino.dominio.Ruleta;
+import javax.swing.JTable;
+import javax.swing.JScrollPane;
+import javax.swing.table.DefaultTableModel;
 
 public class VentanaRuleta extends JFrame {
 	
 	private static final long serialVersionUID = 1L;
 	private Ruleta ruleta;
+	private JTable tablaNumeros;
 	
 	public VentanaRuleta(Casino casino, Jugador jugador) {
 		this.ruleta = casino.getRuleta();
@@ -228,4 +233,6 @@ public class VentanaRuleta extends JFrame {
 		setVisible(true);
 		
 	}
+	
+	
 }
