@@ -141,6 +141,15 @@ public class Ruleta extends Juego{
 	                    "La apuesta mínima por número o color es de "
 	                    + getApuestaMinima() + " €.");
 	        }
+		 
+		 double costeTotal = calcularCosteTotal(cantidadApostada);
+
+	        if (!Double.isFinite(costeTotal)
+	                || !Double.isFinite(cantidadApostada * 36)) {
+
+	            throw new IllegalArgumentException(
+	                    "La cantidad introducida es demasiado grande.");
+	        }
 		 return 0;
 		}
 }
