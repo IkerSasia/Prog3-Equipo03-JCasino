@@ -84,7 +84,17 @@ public class BaseDeDatos {
 		}
 	}
 	
-	// BUSCAR USUARIOS
+	// Añadimos el tipo de usuario 
+	
+	public void anadirTipoUsuario() throws SQLException {
+		
+		String sql = "ALTER TABLE usuarios "
+	            + "ADD COLUMN tipo TEXT NOT NULL DEFAULT 'JUGADOR'";
+
+	    try (Statement stat = conn.createStatement()) {
+	        stat.executeUpdate(sql);
+	    }
+	}
 	
 	
 }
