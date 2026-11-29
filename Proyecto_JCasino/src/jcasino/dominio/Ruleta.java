@@ -126,8 +126,14 @@ public class Ruleta extends Juego{
 		public double jugar(double cantidadApostada, Jugador jugador) {
 		 if (numerosApostados.isEmpty() && colorApostado.isEmpty()) {
 	            throw new IllegalStateException(
-	                    "Selecciona números o elige un color."
-	            );
+	                    "Selecciona números o elige un color.");
+	        }
+		 
+		 if (!Double.isFinite(cantidadApostada)
+	                || cantidadApostada <= 0) {
+
+	            throw new IllegalArgumentException(
+	                    "Introduce una cantidad válida mayor que cero.");
 	        }
 		 return 0;
 		}
