@@ -115,6 +115,7 @@ public class VentanaRuleta extends JFrame {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				ruleta.setColorApostado("ROJO");
+				tablaNumeros.repaint(); // repintamos para que se quite lo amarillo al seleccionar color
 			}
 		});
 
@@ -130,6 +131,7 @@ public class VentanaRuleta extends JFrame {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				ruleta.setColorApostado("NEGRO");
+				tablaNumeros.repaint(); // repintamos para que se quite lo amarillo al seleccionar color
 			}
 		});
 
@@ -145,6 +147,7 @@ public class VentanaRuleta extends JFrame {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				ruleta.setColorApostado("VERDE");
+				tablaNumeros.repaint(); // repintamos para que se quite lo amarillo al seleccionar color
 			}
 		});
 
