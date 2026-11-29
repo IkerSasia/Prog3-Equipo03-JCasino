@@ -2,6 +2,7 @@ package jcasino.swing;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -15,6 +16,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
@@ -144,13 +146,15 @@ public class VentanaSlot extends JFrame {
 		tablaPremios.setFont(new Font("Segoe UI", Font.PLAIN, 12));
 		tablaPremios.getTableHeader().setBackground(new Color(25, 25, 25));
 		tablaPremios.getTableHeader().setForeground(Color.YELLOW);
-		tablaPremios.getTableHeader().setReorderingAllowed(false);
+		tablaPremios.getTableHeader().setReorderingAllowed(false); // Impedimos que el usuario arrastre y cambie el orden de las columnas
 	
+		JScrollPane scrollTabla = new JScrollPane(tablaPremios); 
+		scrollTabla.setPreferredSize(new Dimension(235,0));
+		scrollTabla.setBorder(BorderFactory.createLineBorder(new Color(80, 80, 80), 1));
 		
 		
-		
-		
-		
+		// Añadimos el JScrollPane al lado derecho de la ventana (BorderLayout.EAST) para que se adapte al redimensionar
+		add(scrollTabla, BorderLayout.EAST);
 		
 		
 		
