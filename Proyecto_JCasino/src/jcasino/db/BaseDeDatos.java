@@ -176,4 +176,17 @@ public class BaseDeDatos {
 	        }
 	    }
 	}
+	
+	// Método para modificar un dato guardado (Saldo)
+	public int actualizarSaldo(Jugador jugador) throws SQLException {
+		String plantilla =  "UPDATE usuarios SET saldo = ? "
+	            + "WHERE nombre_usuario = ? AND tipo = 'JUGADOR'";
+		
+		try (PreparedStatement stat = conn.prepareStatement(plantilla)) {
+			 stat.setDouble(1, jugador.getSaldo());
+		        stat.setString(2, jugador.getNombreUsuario());
+
+		        return stat.executeUpdate();
+		}
+	}
 }
