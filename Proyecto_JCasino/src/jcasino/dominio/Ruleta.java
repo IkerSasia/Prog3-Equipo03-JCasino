@@ -23,6 +23,14 @@ public class Ruleta extends Juego{
 		return colorApostado;
 	}
 	
+	public int getNumeroGanador() {
+		return numeroGanador;
+	}
+	
+	public ArrayList<Integer> getNumerosApostados() {
+        return new ArrayList<Integer>(numerosApostados);
+    }
+	
 	 // Elegir un color elimina la selección de números.
 	public void setColorApostado(String color) {
 		 if (!"ROJO".equals(color)
@@ -36,57 +44,27 @@ public class Ruleta extends Juego{
 	        numerosApostados.clear();
 	}
 
-	public int getNumeroGanador() {
-		return numeroGanador;
-	}
-	
-	public String getColorGanador() {
-		 return colorApostado;
-	}
-	
-	public ArrayList<Integer> getNumerosApostados() {
-        return new ArrayList<Integer>(numerosApostados);
-    }
+	// Un clic añade el número; otro clic sobre él lo quita.
+    public void seleccionarNumero(int numero) {
+        if (numero < 0 || numero > 36) {
+            throw new IllegalArgumentException(
+                    "El número debe estar entre 0 y 36."
+            );
+        }
 
+        colorApostado = "";
+
+        if (numerosApostados.contains(numero)) {
+            numerosApostados.remove(Integer.valueOf(numero));
+        } else {
+            numerosApostados.add(numero);
+        }
+    }
 
 	//--------------------------------------------------------------//
 	//					FUNCIONAMIENTO DEL JUEGO					//
 	//--------------------------------------------------------------//
 
-	//Llamamos al método Jugar y añadimos la funcionalidad de la Ruleta dentro
-	@Override
-	public double jugar(double cantidadApostada, Jugador jugador) {	
-		
-		//Comprobar si hay algún color elegido
-		if(colorApostado == null || colorApostado.isEmpty()) {
-			throw new IllegalStateException("Debes elegir un color antes de girar");
-		}
-		
-		//Comprobamos que el saldo del Jugador llegue a la apuesta mínima
-		if (cantidadApostada < getApuestaMinima()) {
-			throw new IllegalArgumentException("Apuesta rechazada: la apuesta mínima es de "+getApuestaMinima()+"€");
-		}
-		
-		//Cobramos el saldo de la apuesta
-		if (!jugador.retirarSaldo(cantidadApostada)) {
-			throw new IllegalStateException("Apuesta rechazada: saldo insuficiente");
-		}
-		
-		numeroGanador = giro.nextInt(37);
-		String colorGanador = getColorGanador();
-		
-		if (colorGanador.equals(colorApostado)) {
-			double premio;
-			if(colorGanador.equals("VERDE")){
-				premio = cantidadApostada * 36;
-			}else {
-				premio = cantidadApostada * 2;
-			}
-			jugador.recargarSaldo(premio);
-			return premio;
-		}
-		return 0;
-	}
 	
 	
 }
