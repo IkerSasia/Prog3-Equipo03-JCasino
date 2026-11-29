@@ -11,6 +11,8 @@ import jcasino.dominio.Jugador;
 import jcasino.dominio.Administrador;
 import java.sql.ResultSet;
 import jcasino.dominio.Usuario;
+import java.util.ArrayList;
+import jcasino.dominio.Movimiento;
 
 public class BaseDeDatos {
 	private Connection conn;
@@ -247,5 +249,41 @@ public class BaseDeDatos {
 
 	        return stat.executeUpdate();
 	    }
+	}
+	
+	// Método para obtener los movimientos del usuario 
+	public ArrayList<Movimiento> obtenerMovimientos(String nombreUsuario) throws SQLException {
+
+	    ArrayList<Movimiento> movimientos = new ArrayList<Movimiento>();
+
+	    String plantilla = "SELECT m.* FROM movimientos m "
+	            + "JOIN usuarios u ON m.usuario_id = u.id " // 	Join relaciona los movimientos con los usuarios
+	            + "WHERE u.nombre_usuario = ? "
+	            + "ORDER BY m.id DESC"; // Colocamos los movimientos mas recientes
+
+	    try (PreparedStatement stat = conn.prepareStatement(plantilla)) {
+
+	        stat.setString(1, nombreUsuario);
+
+	        try (ResultSet rs = stat.executeQuery()) {
+
+	            while (rs.next()) { // Recorremos todas las filas encontradas
+
+	                Movimiento movimiento = new Movimiento(
+	                        rs.getInt("id"),
+	                        rs.getString("fecha"),
+	                        rs.getString("tipo"),
+	                        rs.getString("juego"),
+	                        rs.getDouble("importe"),
+	                        rs.getDouble("saldo_posterior"),
+	                        rs.getString("detalle")
+	                );
+
+	                movimientos.add(movimiento);
+	            }
+	        }
+	    }
+
+	    return movimientos;
 	}
 }
