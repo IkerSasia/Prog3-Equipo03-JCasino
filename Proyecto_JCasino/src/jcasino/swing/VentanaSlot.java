@@ -158,15 +158,20 @@ public class VentanaSlot extends JFrame {
 		tablaPremios.getTableHeader().setForeground(Color.YELLOW); //texto de las cabeceras en amarillo para destacar los títulos de columna
 		tablaPremios.getTableHeader().setReorderingAllowed(false); // Impedimos que el usuario arrastre y cambie el orden de las columnas
 	
-		JScrollPane scrollTabla = new JScrollPane(tablaPremios);  //JScrollPane para que se vean las cabeceras y haya barra de desplazamiento si hace falta
-		scrollTabla.setPreferredSize(new Dimension(235,0));
+		JScrollPane scrollTabla = new JScrollPane(tablaPremios);
+		int altoFilas = tablaPremios.getRowHeight() * modeloTabla.getRowCount();
+		int altoCabecera = tablaPremios.getTableHeader().getPreferredSize().height;
+		scrollTabla.setPreferredSize(new Dimension(235, altoFilas + altoCabecera + 4));
 		scrollTabla.setBorder(BorderFactory.createLineBorder(new Color(80, 80, 80), 1));
-		
-		
-		// Añadimos el JScrollPane al lado derecho de la ventana (BorderLayout.EAST) para que se adapte al redimensionar
-		add(scrollTabla, BorderLayout.EAST);
-		//viewport del JScrollPane oscuro para evitar el hueco claro debajo de las filas del JTable
-		scrollTabla.getViewport().setBackground(new Color(35, 35, 35));
+		scrollTabla.setBackground(colorFondo);
+		scrollTabla.getViewport().setBackground(colorFondo);
+
+		JPanel panelDerecha = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 10));
+		panelDerecha.setBackground(colorFondo);
+		panelDerecha.add(scrollTabla);
+
+		// Añadimos el contenedor con la tabla al lado derecho de la ventana (BorderLayout.EAST)
+		add(panelDerecha, BorderLayout.EAST);
 		
 		
 		
