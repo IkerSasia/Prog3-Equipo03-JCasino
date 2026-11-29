@@ -137,9 +137,9 @@ public class BaseDeDatos {
 
 	        stat.setString(1, nombreUsuario);
 	        
-	        try (ResultSet rs = stat.executeQuery()) {
+	        try (ResultSet rs = stat.executeQuery()) { // Ejecutamos la busqueda
 
-	            if (rs.next()) {
+	            if (rs.next()) { // Comprobamos si se ha encontrado una fila 
 
 	                String usuario = rs.getString("nombre_usuario");
 	                String nombre = rs.getString("nombre");
