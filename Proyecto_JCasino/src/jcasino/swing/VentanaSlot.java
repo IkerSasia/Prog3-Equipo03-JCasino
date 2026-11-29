@@ -126,7 +126,7 @@ public class VentanaSlot extends JFrame {
 		panelApuesta.add(txtApuesta);
 		panelCentro.add(panelApuesta, BorderLayout.NORTH);
 		
-	
+		
 		
 		//PANEL INFERIOR - BOTON DE GIRAR Y BOTON DE VOLVER
 		JPanel panelInferior = new JPanel();

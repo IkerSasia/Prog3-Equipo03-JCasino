@@ -1,12 +1,13 @@
 package jcasino.dominio;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 public class Blackjack extends Juego{
 	
 	private Random cartas;
-	private int puntosJugador;
-	private int puntosCrupier;
+	private ArrayList<Carta> manoJugador;
+	private ArrayList<Carta> manoCrupier;
 	private double apuestaActual;
 	private boolean rondaActiva;
 	private String resultado;
@@ -14,19 +15,27 @@ public class Blackjack extends Juego{
 	public Blackjack(String nombre, double apuestaMinima) {
 		super(nombre, apuestaMinima);
 		this.cartas = new Random();
-		this.puntosJugador = 0;
-		this.puntosCrupier = 0;
+		this.manoJugador = new ArrayList<Carta>();
+		this.manoCrupier = new ArrayList<Carta>();
 		this.apuestaActual = 0;
 		this.rondaActiva = false;
 		this.resultado = "";
 	}
 	
+	public ArrayList<Carta> getManoJugador() {
+		return manoJugador;
+	}
+
+	public ArrayList<Carta> getManoCrupier() {
+		return manoCrupier;
+	}
+
 	public int getPuntosJugador() {
-		return puntosJugador;
+		return calcularPuntos(manoJugador);
 	}
 
 	public int getPuntosCrupier() {
-		return puntosCrupier;
+		return calcularPuntos(manoCrupier);
 	}
 
 	public boolean isRondaActiva() {
@@ -37,12 +46,39 @@ public class Blackjack extends Juego{
 		return resultado;
 	}
 	
-	// Método para sacar una carta con un valor aleatorio entre 1 y 11
-		private int sacarCarta() {
-			return cartas.nextInt(11) + 1;
-		}
-	
+	// Método para sacar una carta aleatoria combinando valores y palos
+	private Carta sacarCarta() {
+		String[] valores = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
+		String[] palos = { "♠", "♥", "♦", "♣" };
 		
+		String valor = valores[cartas.nextInt(valores.length)];
+		String palo = palos[cartas.nextInt(palos.length)];
+		
+		return new Carta(valor, palo);
+	}	
+	
+	//Sumaro los puntos de cada mano (teniendo en cuenta el valor 1 o 11 de los Ases)
+	private int calcularPuntos(ArrayList<Carta> mano) {
+		int total = 0;
+		int ases = 0;
+		
+		for (Carta c: mano) {
+			total += c.getPuntos();
+			if (c.getValor().equals("A")) {
+				ases++;
+			}
+		}
+		
+		while (total > 21 && ases > 0) {
+			total -= 10;
+			ases--;
+		}
+		
+		return total;
+	}
+	
+	
+	
 	//--------------------------------------------------------------//
 	//					FUNCIONAMIENTO DEL JUEGO					//
 	//--------------------------------------------------------------//
@@ -62,49 +98,60 @@ public class Blackjack extends Juego{
 		}
 		
 		this.apuestaActual = cantidadApostada;
-		this.puntosJugador = sacarCarta() + sacarCarta();
-		this.puntosCrupier = sacarCarta() + sacarCarta();
+		this.manoJugador.clear();
+		this.manoCrupier.clear();
+		
+		//Sacamos dos cartas para cada uno al empezar la ronda
+		this.manoJugador.add(sacarCarta());
+		this.manoJugador.add(sacarCarta());
+		this.manoCrupier.add(sacarCarta());
+		this.manoCrupier.add(sacarCarta());
+		
 		this.rondaActiva = true;
 		this.resultado = "";
 		
-		if (puntosJugador > 21) {
-			this.rondaActiva = false;
-			this.resultado = "¡Te has pasado de 21! Gana el crupier";
-		}
-		
 		return 0;
 	}
-	
+		
 	//Turno del jugador: pide una carta nueva
-	public int pedirCarta() {
+	public Carta pedirCarta() {
 		
 		//Mensaje por pedir carta cuando no ha empezado el juego
 		if(!rondaActiva) {
 			throw new IllegalStateException("No hay ninguna ronda activa");
 		}
 		
-		int nuevaCarta = sacarCarta();
-		puntosJugador += nuevaCarta;
+		Carta nuevaCarta = sacarCarta();
+		manoJugador.add(nuevaCarta);
 		
-		if(puntosJugador > 21) {
+		if(getPuntosJugador() > 21) {
 			rondaActiva = false;
 			resultado = "¡Te has pasado de 21! Gana el crupier";
 		}
 		return nuevaCarta;
 	}
+
+	//Método para que el crupier robe carta si tiene menos de 17
+	public boolean crupierRoba() {
+		return getPuntosCrupier() < 17;
+	}
 	
-	public double plantarse(Jugador jugador) {
-		
-		//Mensaje por plantarse cuando no ha empezado la partida
+	//Método para que el crupier robe una carta
+	public Carta crupierRobaCarta() {
+		Carta nuevaCarta = sacarCarta();
+		manoCrupier.add(nuevaCarta);
+		return nuevaCarta;
+	}
+	
+	//Método para evaluar los puntos del jugador y robar carta si así lo desea
+	public double resolverRonda(Jugador jugador) {
 		if(!rondaActiva) {
 			throw new IllegalStateException("No hay ninguna ronda activa");
 		}
 		
 		rondaActiva = false;
-		
-		while (puntosCrupier < 17) {
-			puntosCrupier += sacarCarta();
-		}
+		int puntosJugador = getPuntosJugador();
+		int puntosCrupier = getPuntosCrupier();
 
 		if (puntosJugador == 21 && puntosCrupier != 21) {
 			double premio = apuestaActual * 2.5;
@@ -125,5 +172,18 @@ public class Blackjack extends Juego{
 			resultado = "Gana el crupier.";
 			return 0;
 		}
+	}
+	
+	//Después de plantarse, el crupier toma acción y se decide la ronda
+	public double plantarse(Jugador jugador) {
+		
+		if(!rondaActiva) {
+			throw new IllegalStateException("No hay ninguna ronda activa");
+		}
+		
+		while (crupierRoba()) {
+			crupierRobaCarta();
+		}
+		return resolverRonda(jugador);
 	}
 }

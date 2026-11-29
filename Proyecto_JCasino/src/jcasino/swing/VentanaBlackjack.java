@@ -2,9 +2,13 @@ package jcasino.swing;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -14,6 +18,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 import jcasino.dominio.Blackjack;
+import jcasino.dominio.Carta;
 import jcasino.dominio.Casino;
 import jcasino.dominio.Jugador;
 
@@ -30,53 +35,83 @@ public class VentanaBlackjack extends JFrame{
 		setLocationRelativeTo(null);
 		setTitle("Mesa de Blackjack");
 		
-		Color colorFondo = new Color(46, 139, 87);
-		
+		Color colorFondo = new Color(40, 120, 80);
+		Color colorBotones = new Color(70, 70, 70);
+		Font fuenteBotones = new Font("Segoe UI", Font.BOLD, 14);
+		Font fuenteZona = new Font("Segoe UI", Font.BOLD, 18);
 		
 		//Panel Principal: Ocupa toda la ventana y nos da los márgenes
 		JPanel panelPrincipal = new JPanel();
-		panelPrincipal.setLayout(new BorderLayout());
+		panelPrincipal.setLayout(new BorderLayout(0, 10));
 		panelPrincipal.setBackground(colorFondo);
-		// EmptyBorder(Arriba, Izquierda, Abajo, Derecha). Le damos 40px de margen lateral
-		panelPrincipal.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40)); 
+		panelPrincipal.setBorder(BorderFactory.createEmptyBorder(15, 35, 15, 35)); 
 			
+		//Panel SUuperior: saldo actual del jugador
+		JPanel panelSuperior = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
+		panelSuperior.setBackground(colorFondo);
 		
-		//Panel del Juego: zona para el crupier, el jugador y el las cartas
+		JLabel labelTitulo = new JLabel("BLACKJACK");
+		labelTitulo.setForeground(Color.WHITE);
+		labelTitulo.setFont(new Font("Segoe UI", Font.BOLD, 20));
+		
+		JLabel labelSaldo = new JLabel("Saldo actual: "+ jugador.getSaldo());
+		labelSaldo.setForeground(Color.YELLOW);
+		labelSaldo.setFont(fuenteBotones);
+		
+		panelSuperior.add(labelTitulo);
+		panelSuperior.add(labelSaldo);
+		panelPrincipal.add(panelSuperior, BorderLayout.NORTH);
+		
+		//Panel del Juego: zona para el crupier, el jugador y las cartas
 		JPanel panelJuego = new JPanel();
 		panelJuego.setLayout(new BorderLayout());
 		panelJuego.setBackground(colorFondo);
-		// Le pintamos la línea negra alrededor a todo este bloque
 		panelJuego.setBorder(BorderFactory.createLineBorder(Color.BLACK, 3)); 
-				
-				
+		
+		
 		//Zona del Crupier
+		JPanel panelCrupier = new JPanel();
+		panelCrupier.setBackground(colorFondo);
+		
 		JLabel labelCrupier = new JLabel("CRUPIER", SwingConstants.CENTER);
 		labelCrupier.setForeground(Color.WHITE);
-		labelCrupier.setFont(new Font("Segoe UI", Font.BOLD, 24));
+		labelCrupier.setFont(fuenteZona);
+		labelCrupier.setBorder(BorderFactory.createEmptyBorder(8, 0, 5, 0));
 		
-		labelCrupier.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0)); //Margen para que no se pegue a la línea negra
+		JPanel panelCartasCrupier = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
+		panelCartasCrupier.setBackground(colorFondo);
+		panelCartasCrupier.setPreferredSize(new Dimension(550, 110));
+		
+		panelCrupier.add(labelCrupier, BorderLayout.NORTH);
+		panelCrupier.add(panelCartasCrupier, BorderLayout.CENTER);
 		panelJuego.add(labelCrupier, BorderLayout.NORTH);
-				
-				
-		//Zona para las cartas
+		
+		
+		//Zona central para los mensajes de la partida
 		JLabel labelCentral = new JLabel("ZONA DE JUEGO", SwingConstants.CENTER);
-		labelCentral.setForeground(Color.WHITE);
-		labelCentral.setFont(new Font("Segoe UI", Font.BOLD, 24));
+		labelCentral.setForeground(Color.YELLOW);
+		labelCentral.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		panelJuego.add(labelCentral, BorderLayout.CENTER);
-				
-				
+			
+		
 		//Zona para el Jugador
+		JPanel panelJugador = new JPanel(new BorderLayout());
+		panelJugador.setBackground(colorFondo);
+		
 		JLabel labelJugador = new JLabel("JUGADOR", SwingConstants.CENTER);
 		labelJugador.setForeground(Color.WHITE);
-		labelJugador.setFont(new Font("Segoe UI", Font.BOLD, 24));
+		labelJugador.setFont(fuenteZona);
+		labelJugador.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
 		
-		labelJugador.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
-		panelJuego.add(labelJugador, BorderLayout.SOUTH);
-				
-				
-		// Añadimos el crupier, el jugador y la zona de juego al centro de la interfaz
+		JPanel panelCartasJugador = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
+		panelCartasJugador.setBackground(colorFondo);
+		panelCartasJugador.setPreferredSize(new Dimension(550, 110));
+		
+		panelJugador.add(labelJugador, BorderLayout.NORTH);
+		panelJugador.add(panelCartasJugador, BorderLayout.CENTER);
+		panelJuego.add(panelJugador, BorderLayout.SOUTH);
+
 		panelPrincipal.add(panelJuego, BorderLayout.CENTER);
-				
 				
 		// Panel de abajo, para los botones
 		JPanel panelBotones = new JPanel();
@@ -84,35 +119,37 @@ public class VentanaBlackjack extends JFrame{
 		panelBotones.setBorder(BorderFactory.createEmptyBorder(15, 0, 0, 0)); // Margén con la parte de arriba
 				
 		JButton botonJugar = new JButton("JUGAR");
-		botonJugar.setFont(new Font("Segoe UI", Font.BOLD, 14));
-
-		botonJugar.setBackground(new Color(80, 80, 80));
-		botonJugar.setForeground(Color.white);
-
-		botonJugar.setFocusable(false);
+		botonJugar.setFont(fuenteBotones);
+		botonJugar.setBackground(colorBotones);
+		botonJugar.setForeground(Color.WHITE);
+		botonJugar.setFocusPainted(false);
 		
 		JButton botonPlantarse = new JButton("PLANTARSE");
-		botonPlantarse.setFont(new Font("Segoe UI", Font.BOLD, 14));
-		botonPlantarse.setBackground(new Color(80, 80, 80));
-		botonPlantarse.setForeground(Color.white);
-		botonPlantarse.setFocusable(false);
+		botonPlantarse.setFont(fuenteBotones);
+		botonPlantarse.setBackground(colorBotones);
+		botonPlantarse.setForeground(Color.WHITE);
+		botonPlantarse.setFocusPainted(false);
 		
 		JButton botonPedir = new JButton("PEDIR CARTA");
-		botonPedir.setFont(new Font("Segoe UI", Font.BOLD, 14));
-		botonPedir.setBackground(new Color(80, 80, 80));
-		botonPedir.setForeground(Color.white);
-		botonPedir.setFocusable(false);
+		botonPedir.setFont(fuenteBotones);
+		botonPedir.setBackground(colorBotones);
+		botonPedir.setForeground(Color.WHITE);
+		botonPedir.setFocusPainted(false);
 		
 		JButton botonSalir = new JButton("SALIR");
-		botonSalir.setFont(new Font("Segoe UI", Font.BOLD, 14));
-		botonSalir.setBackground(new Color(80, 80, 80));
-		botonSalir.setForeground(Color.white);
-		botonSalir.setFocusable(false);
+		botonSalir.setFont(fuenteBotones);
+		botonSalir.setBackground(new Color(180, 50, 50));
+		botonSalir.setForeground(Color.WHITE);
+		botonSalir.setFocusPainted(false);
 				
 		panelBotones.add(botonJugar);
 		panelBotones.add(botonPlantarse);
 		panelBotones.add(botonPedir);
 		panelBotones.add(botonSalir);
+		
+		// Añadimos los botones a la parte sur del panel principal
+		panelPrincipal.add(panelBotones, BorderLayout.SOUTH);
+		
 		
 		//Desactivamos los botones de Pedir y Plantarse hasta que empiece la ronda
 		botonPedir.setEnabled(false);
@@ -137,41 +174,40 @@ public class VentanaBlackjack extends JFrame{
 				try {
 					double apuesta = Double.parseDouble(entrada.trim());
 					blackjack.jugar(apuesta, jugador);
-
+					
+					labelSaldo.setText("Saldo actual: "+ jugador.getSaldo());
 					labelJugador.setText("JUGADOR: " + blackjack.getPuntosJugador());
-					labelCrupier.setText("CRUPIER: " + blackjack.getPuntosCrupier());
-
-					if(!blackjack.isRondaActiva()) {
-						labelCentral.setText(blackjack.getResultado());
-						botonJugar.setEnabled(true);
-						botonPedir.setEnabled(false);
-						botonPlantarse.setEnabled(false);
-					} else {
-						labelCentral.setText("¿Pides carta o te plantas?");
-						botonJugar.setEnabled(false);
-						botonPedir.setEnabled(true);
-						botonPlantarse.setEnabled(true);
-					}
+					labelCrupier.setText("CRUPIER: " + blackjack.getManoCrupier().get(0).getPuntos()+ " + ?");
+					
+					actualizarCartas(panelCartasJugador, blackjack.getManoJugador(), false);
+					actualizarCartas(panelCartasCrupier, blackjack.getManoJugador(), true);
+					
+					labelCentral.setText("¿Pides carta o te plantas?");
+					botonJugar.setEnabled(false);
+					botonPedir.setEnabled(true);
+					botonPlantarse.setEnabled(true);
 					
 				} catch (NumberFormatException e2) {
 					JOptionPane.showMessageDialog(VentanaBlackjack.this, "Introduce una cantidad válida.");
 				} catch (IllegalArgumentException | IllegalStateException e2) {
 					JOptionPane.showMessageDialog(VentanaBlackjack.this, e2.getMessage());
-				}
-				
+				}		
 			}
 		});
-		
-		
+			
 		//Acción para el botón Pedir Carta
 		botonPedir.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				blackjack.pedirCarta();
 				labelJugador.setText("JUGADOR: " + blackjack.getPuntosJugador());
+				actualizarCartas(panelCartasJugador, blackjack.getManoJugador(), false);
 				
 				if(!blackjack.isRondaActiva()) {
+					labelCrupier.setText("CRUPIER: "+blackjack.getPuntosCrupier());
+					actualizarCartas(panelCartasCrupier, blackjack.getManoCrupier(), false);
 					labelCentral.setText(blackjack.getResultado());
+					
 					botonPedir.setEnabled(false);
 					botonPlantarse.setEnabled(false);
 					botonJugar.setEnabled(true); // Al pasarse de 21, la ronda acaba y le permitimos volver a jugar
@@ -188,18 +224,13 @@ public class VentanaBlackjack extends JFrame{
 				
 				blackjack.plantarse(jugador);
 				labelCrupier.setText("CRUPIER: "+blackjack.getPuntosCrupier());
+				actualizarCartas(panelCartasCrupier, blackjack.getManoCrupier(), false);
 				labelCentral.setText(blackjack.getResultado());
+				labelSaldo.setText("Saldo actual: "+ jugador.getSaldo()+ " €");
 				
 				botonJugar.setEnabled(true);
 			}
 		});
-		
-				
-		// Añadimos los botones a la parte sur del panel principal
-		panelPrincipal.add(panelBotones, BorderLayout.SOUTH);
-					
-		// Finalmente, añadimos el panel principal a la ventana
-		add(panelPrincipal);
 		
 		// Añadimos la acción de volver al menú al botón de salir
 		botonSalir.addActionListener(new ActionListener() {
@@ -208,7 +239,25 @@ public class VentanaBlackjack extends JFrame{
 				new VentanaMenuJuegos(casino, jugador);
 				dispose();
 			}
-		});
+		});		
+				
+		// Finalmente, añadimos el panel principal a la ventana
+		add(panelPrincipal);
 		setVisible(true);
 	}	
+	
+	
+	private JPanel crearCartaOculta() {
+		JPanel panelCarta = new JPanel(new BorderLayout());
+		panelCarta.setPreferredSize(new Dimension(70, 95));
+		panelCarta.setBackground(new Color(160, 30, 30));
+		panelCarta.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
+		
+		JLabel labelDorso = new JLabel("?", SwingConstants.CENTER);
+		labelDorso.setFont(new Font("Segoe UI", Font.BOLD, 28));
+		labelDorso.setForeground(Color.WHITE);
+
+		panelCarta.add(labelDorso, BorderLayout.CENTER);
+		return panelCarta;
+	}
 }
