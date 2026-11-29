@@ -172,6 +172,10 @@ public class Ruleta extends Juego{
 	                premio = cantidadApostada * 2;
 	            }
 	        }
-		 return 0;
+	        
+	        if (premio > 0) {
+	        	jugador.recargarSaldo(premio);
+	        }
+		 return premio;
 		}
 }
