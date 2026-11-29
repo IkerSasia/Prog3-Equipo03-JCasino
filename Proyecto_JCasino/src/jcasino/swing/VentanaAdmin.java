@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
@@ -142,10 +143,29 @@ public class VentanaAdmin extends JFrame {
 				
 				if(confirmacion == JOptionPane.YES_OPTION) {
 					try {
-						casino.eliminarUsuario(nombreUsuario);
-						modeloTabla.refrescar(casino.getListaUsuarios());
-					} catch (IllegalStateException e2) {
-						JOptionPane.showMessageDialog(VentanaAdmin.this, e2.getMessage());
+
+					    if (casino.eliminarUsuario(nombreUsuario)) {
+
+					        modeloTabla.refrescar(casino.getListaUsuarios());
+
+					        JOptionPane.showMessageDialog(VentanaAdmin.this,
+					                "Usuario eliminado correctamente");
+
+					    } else {
+
+					        JOptionPane.showMessageDialog(VentanaAdmin.this,
+					                "No se ha encontrado el usuario");
+					    }
+
+					} catch (IllegalStateException ex) {
+
+					    JOptionPane.showMessageDialog(VentanaAdmin.this,
+					            ex.getMessage());
+
+					} catch (SQLException ex) {
+
+					    JOptionPane.showMessageDialog(VentanaAdmin.this,
+					            "Error al eliminar el usuario de la base de datos");
 					}
 				}
 			}
@@ -178,9 +198,19 @@ public class VentanaAdmin extends JFrame {
 						JOptionPane.showMessageDialog(VentanaAdmin.this, "Solo se puede editar el saldo de un Jugador.");
 					}
 				} catch (NumberFormatException ex) {
-					JOptionPane.showMessageDialog(VentanaAdmin.this, "Introduce una cantidad válida.");
+
+				    JOptionPane.showMessageDialog(VentanaAdmin.this,
+				            "Introduce una cantidad válida.");
+
 				} catch (IllegalArgumentException ex) {
-					JOptionPane.showMessageDialog(VentanaAdmin.this, ex.getMessage());
+
+				    JOptionPane.showMessageDialog(VentanaAdmin.this,
+				            ex.getMessage());
+
+				} catch (SQLException ex) {
+
+				    JOptionPane.showMessageDialog(VentanaAdmin.this,
+				            "Error al actualizar el saldo en la base de datos");
 				}
 			}
 		});

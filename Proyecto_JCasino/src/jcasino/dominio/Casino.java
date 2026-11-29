@@ -123,33 +123,55 @@ public class Casino {
 	
 	
 	//Método para eliminar usuarios siendo Admin(excepto usuarios administradores)
-	public boolean eliminarUsuario(String nombreUsuario){
-		for (int i = 0; i < listaUsuarios.size(); i++) {
-			Usuario u = listaUsuarios.get(i);
-			if(u.getNombreUsuario().equals(nombreUsuario)) {
-				if(u instanceof Administrador) {
-					throw new IllegalStateException("No se puede eliminar una cuenta de Administrador");
-				}
+	public boolean eliminarUsuario(String nombreUsuario) throws SQLException{
+		Usuario usuario = bd.buscarUsuario(nombreUsuario);
+		
+		if (usuario == null) {
+			return false;
+		}
+		
+		if (usuario instanceof Administrador) {
+			throw new IllegalStateException(
+					"No se puede eliminar una cuenta de administrador");
+		}
+		
+		if (bd.borrarUsuario(nombreUsuario) == 0) {
+			throw new IllegalStateException("No se puede eliminar un usuario con movmimientos registrados");
+		}
+		
+		for (int i = 0; i <  listaUsuarios.size(); i++) {
+			if (listaUsuarios.get(i).getNombreUsuario().equals(nombreUsuario)) {
 				listaUsuarios.remove(i);
-				return true;
+				break;
 			}
-		}	
-		return false;
+		}
+		
+		return true;
 	}
 	
 	
 	//Método para actualizar el saldo de los jugadores siendo Admin
-	public boolean actualizarSaldoJugador(String nombreUsuario, double nuevoSaldo) {
-		if (nuevoSaldo < 0) {
-			throw new IllegalArgumentException("El saldo no puede ser negativo");
-		}
-		for (Usuario u: listaUsuarios) {
-			if(u.getNombreUsuario().equals(nombreUsuario) && u instanceof Jugador) {
-				((Jugador) u).setSaldo(nuevoSaldo);
-				return true;
-			}
-		}
-		return false;
+	public boolean actualizarSaldoJugador(String nombreUsuario, double nuevoSaldo) throws SQLException {
+		if (!Double.isFinite(nuevoSaldo) || nuevoSaldo < 0) {
+	        throw new IllegalArgumentException("El saldo no es válido");
+	    }
+
+	    Usuario usuario = bd.buscarUsuario(nombreUsuario);
+
+	    if (usuario instanceof Jugador) {
+
+	        Jugador jugador = (Jugador) usuario;
+
+	        jugador.setSaldo(nuevoSaldo);
+
+	        guardarSaldo(jugador);
+
+	        sincronizarUsuario(jugador);
+
+	        return true;
+	    }
+
+	    return false;
 	}
 	
 	
@@ -217,6 +239,15 @@ public class Casino {
 	        throws SQLException {
 
 	    return bd.obtenerMovimientos(jugador.getNombreUsuario());
+	}
+	
+	// Cargar todos los usuarios de la base de datos
+	public void cargarUsuarios() throws SQLException {
+
+	    ArrayList<Usuario> usuarios = bd.obtenerUsuarios();
+
+	    listaUsuarios.clear();
+	    listaUsuarios.addAll(usuarios);
 	}
 	
 	

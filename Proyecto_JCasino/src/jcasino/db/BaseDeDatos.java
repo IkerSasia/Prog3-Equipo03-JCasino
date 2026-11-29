@@ -139,45 +139,67 @@ public class BaseDeDatos {
 	    try (PreparedStatement stat = conn.prepareStatement(plantilla)) {
 
 	        stat.setString(1, nombreUsuario);
-	        
-	        try (ResultSet rs = stat.executeQuery()) { // Ejecutamos la busqueda
 
-	            if (rs.next()) { // Comprobamos si se ha encontrado una fila 
+	        try (ResultSet rs = stat.executeQuery()) {
 
-	                String usuario = rs.getString("nombre_usuario");
-	                String nombre = rs.getString("nombre");
-	                String apellidos = rs.getString("apellidos");
-	                int edad = rs.getInt("edad");
-	                String genero = rs.getString("genero");
-	                String telefono = rs.getString("telefono");
-	                String correo = rs.getString("correo");
-	                String contrasenna = rs.getString("contrasenna");
-	                String tipo = rs.getString("tipo");
-
-	                if ("ADMIN".equals(tipo)) { // Si la columna es tipo admin, creamos uno
-
-	                    return new Administrador(
-	                            usuario, nombre, apellidos, edad,
-	                            genero, telefono, correo, contrasenna
-	                    );
-
-	                } else { // Si no es admin, creamos un jugador 
-
-	                    Jugador jugador = new Jugador(
-	                            usuario, nombre, apellidos, edad,
-	                            genero, telefono, correo, contrasenna
-	                    );
-
-	                    jugador.setDni(rs.getString("dni"));
-	                    jugador.setSaldo(rs.getDouble("saldo"));
-
-	                    return jugador;
-	                }
+	            if (rs.next()) {
+	                return crearUsuario(rs);
 	            }
 
 	            return null;
 	        }
 	    }
+	}
+	
+	// Crear un objeto Usuario a partir de los datos de la BD
+	private Usuario crearUsuario(ResultSet rs) throws SQLException {
+
+	    String usuario = rs.getString("nombre_usuario");
+	    String nombre = rs.getString("nombre");
+	    String apellidos = rs.getString("apellidos");
+	    int edad = rs.getInt("edad");
+	    String genero = rs.getString("genero");
+	    String telefono = rs.getString("telefono");
+	    String correo = rs.getString("correo");
+	    String contrasenna = rs.getString("contrasenna");
+	    String tipo = rs.getString("tipo");
+
+	    if ("ADMIN".equals(tipo)) {
+
+	        return new Administrador(usuario, nombre, apellidos,
+	                edad, genero, telefono, correo, contrasenna);
+
+	    } else {
+
+	        Jugador jugador = new Jugador(usuario, nombre, apellidos,
+	                edad, genero, telefono, correo, contrasenna);
+
+	        jugador.setDni(rs.getString("dni"));
+	        jugador.setSaldo(rs.getDouble("saldo"));
+
+	        return jugador;
+	    }
+	}
+	
+	// Obtener todos los usuarios de la base de datos
+	public ArrayList<Usuario> obtenerUsuarios() throws SQLException {
+
+	    ArrayList<Usuario> usuarios = new ArrayList<Usuario>();
+
+	    String plantilla = "SELECT * FROM usuarios";
+
+	    try (PreparedStatement stat = conn.prepareStatement(plantilla)) {
+
+	        try (ResultSet rs = stat.executeQuery()) {
+
+	            while (rs.next()) {
+
+	                usuarios.add(crearUsuario(rs));
+	            }
+	        }
+	    }
+
+	    return usuarios;
 	}
 	
 	// Método para modificar un dato guardado (Saldo)

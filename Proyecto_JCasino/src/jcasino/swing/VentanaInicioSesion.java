@@ -148,7 +148,7 @@ public class VentanaInicioSesion extends JFrame {
 				        dispose();
 
 				    } else {
-
+				    	casino.cargarUsuarios();
 				        new VentanaAdmin(casino);
 				        dispose();
 				    }
