@@ -8,6 +8,8 @@ import java.sql.Statement;
 import java.sql.PreparedStatement;
 import jcasino.dominio.Jugador;
 import jcasino.dominio.Administrador;
+import java.sql.ResultSet;
+import jcasino.dominio.Usuario;
 
 public class BaseDeDatos {
 	private Connection conn;
@@ -124,5 +126,54 @@ public class BaseDeDatos {
 	    }
 	}
 	
+	// Metodo que nos servira para el INICIO DE SESION 
 	
+	public Usuario buscarUsuario(String nombreUsuario) throws SQLException {
+
+	    String plantilla =
+	            "SELECT * FROM usuarios WHERE nombre_usuario = ?";
+
+	    try (PreparedStatement stat = conn.prepareStatement(plantilla)) {
+
+	        stat.setString(1, nombreUsuario);
+	        
+	        try (ResultSet rs = stat.executeQuery()) {
+
+	            if (rs.next()) {
+
+	                String usuario = rs.getString("nombre_usuario");
+	                String nombre = rs.getString("nombre");
+	                String apellidos = rs.getString("apellidos");
+	                int edad = rs.getInt("edad");
+	                String genero = rs.getString("genero");
+	                String telefono = rs.getString("telefono");
+	                String correo = rs.getString("correo");
+	                String contrasenna = rs.getString("contrasenna");
+	                String tipo = rs.getString("tipo");
+
+	                if ("ADMIN".equals(tipo)) {
+
+	                    return new Administrador(
+	                            usuario, nombre, apellidos, edad,
+	                            genero, telefono, correo, contrasenna
+	                    );
+
+	                } else {
+
+	                    Jugador jugador = new Jugador(
+	                            usuario, nombre, apellidos, edad,
+	                            genero, telefono, correo, contrasenna
+	                    );
+
+	                    jugador.setDni(rs.getString("dni"));
+	                    jugador.setSaldo(rs.getDouble("saldo"));
+
+	                    return jugador;
+	                }
+	            }
+
+	            return null;
+	        }
+	    }
+	}
 }
