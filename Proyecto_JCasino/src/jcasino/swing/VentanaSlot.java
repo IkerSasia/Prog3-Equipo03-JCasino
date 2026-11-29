@@ -138,6 +138,13 @@ public class VentanaSlot extends JFrame {
 		
 		//Jtable para visualizar la tabla en la ventana slot
 		JTable tablaPremios = new JTable(modeloTabla);
+		tablaPremios.setRowHeight(24);
+		tablaPremios.setBackground(new Color(35,35,35));
+		tablaPremios.setForeground(Color.WHITE);
+		tablaPremios.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+		tablaPremios.getTableHeader().setBackground(new Color(25, 25, 25));
+		tablaPremios.getTableHeader().setForeground(Color.YELLOW);
+		tablaPremios.getTableHeader().setReorderingAllowed(false);
 	
 		
 		
