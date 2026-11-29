@@ -86,7 +86,7 @@ public class Casino {
 		
 		if (resultado > 0) {
 			sincronizarUsuario(nuevoUsuario);
-			return false;
+			return true;
 		}
 		
 		return false;
@@ -166,6 +166,47 @@ public class Casino {
 		}
 		return false;
 	}
+	
+	//Guardar el saldo actual en la base de datos
+	public void guardarSaldo(Jugador jugador) throws SQLException {
+		
+		if (bd.actualizarSaldo(jugador) == 0) {
+			throw new SQLException("No se ha podido actualizar el saldo");
+		}
+	}
+	
+	//Guardar un movimiento en la base de datos
+	public void guardarMovimiento(Jugador jugador, String tipo, String juego, double importe,
+					String detalle) throws SQLException {
+		if (bd.guardarMovimiento(jugador, tipo, juego, importe, detalle) == 0) {
+			throw new SQLException("No se ha podido guardar el movimiento");
+			
+		}
+	}
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	
