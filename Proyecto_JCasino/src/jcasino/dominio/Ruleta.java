@@ -135,6 +135,12 @@ public class Ruleta extends Juego{
 	            throw new IllegalArgumentException(
 	                    "Introduce una cantidad válida mayor que cero.");
 	        }
+		 
+		 if (cantidadApostada < getApuestaMinima()) {
+	            throw new IllegalArgumentException(
+	                    "La apuesta mínima por número o color es de "
+	                    + getApuestaMinima() + " €.");
+	        }
 		 return 0;
 		}
 }
