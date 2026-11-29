@@ -84,6 +84,7 @@ public class Ruleta extends Juego{
     	 return cantidad + calcularCosteNumeros(cantidad, cuantos - 1);
     }
     
+    // Cuando seleccionamos un color, la apuesta vuelve a la seleccionada por el jugador sin incrementarse
 	public double calcularCosteTotal(double cantidad) {
        
 		if (!numerosApostados.isEmpty()) {
