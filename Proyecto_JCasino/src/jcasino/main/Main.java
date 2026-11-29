@@ -28,24 +28,6 @@ public class Main {
 			bd.crearTablas();
 			System.out.println("Tablas creadas correctamente");
 			
-			Usuario recuperado = bd.buscarUsuario("iker");
-
-			if (recuperado != null) {
-
-			    System.out.println(
-			            "Usuario recuperado: " + recuperado.getNombreUsuario()
-			    );
-
-			    if (recuperado instanceof Administrador) {
-			        System.out.println("Es un administrador");
-			    } else {
-			        System.out.println("Es un jugador");
-			    }
-
-			} else {
-			    System.out.println("No se ha encontrado el usuario");
-			}
-			
 			
 			bd.desconectar();
 			System.out.println("Conexión cerrada correctamente");
