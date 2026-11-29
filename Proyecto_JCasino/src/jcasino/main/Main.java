@@ -54,7 +54,6 @@ public class Main {
 		Administrador admin = new Administrador("admin", "Admin", "Casino", 30, "Masculino", "600000000", "admin@jcasino.com", "admin");
 		
 		casino.registrarUsuarios(jugador1);
-		
 		casino.registrarUsuarios(admin);
 	}
 	
