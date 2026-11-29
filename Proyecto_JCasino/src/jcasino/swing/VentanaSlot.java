@@ -93,7 +93,8 @@ public class VentanaSlot extends JFrame {
 		//Creamos un panel con GridLayout (1 fila, 3 columnas, 15 de separación) para contener las 3 imágenes
 		JPanel panelRodillos = new JPanel(new GridLayout(1, 3, 15, 0));
 		panelRodillos.setBackground(colorFondo);
-		panelRodillos.setBorder(BorderFactory.createLineBorder(new Color(80, 80, 80), 2)); // Mantenemos el borde gris 
+		panelRodillos.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
+		
 		
 		panelCentro.add(panelRodillos, BorderLayout.CENTER);
 		add(panelCentro, BorderLayout.CENTER);
