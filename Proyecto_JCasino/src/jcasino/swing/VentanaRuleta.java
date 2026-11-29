@@ -38,7 +38,7 @@ public class VentanaRuleta extends JFrame {
 		this.ruleta = casino.getRuleta();
 		
 		setTitle("Ruleta");
-		setSize(650, 500);
+		setSize(800, 650);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLocationRelativeTo(null); 
 		
@@ -154,6 +154,7 @@ public class VentanaRuleta extends JFrame {
         
         panelApuestas.add(panelCantidad);
         panelApuestas.add(panelBotonesApuesta);
+        panelApuestas.add(crearTablaNumeros());
         
         // ---ZONA INFERIOR: BOTONES DE ACCIÓN---
         JPanel panelSur = new JPanel(new FlowLayout(FlowLayout.CENTER, 30, 20));
@@ -255,7 +256,18 @@ public class VentanaRuleta extends JFrame {
 	            return false;
 	        }
 	    };
-		return null;
+		
+	    tablaNumeros = new JTable(modelo);
+	    tablaNumeros.setTableHeader(null);
+	    tablaNumeros.setRowHeight(32); // 32 pixeles de alto
+	    tablaNumeros.setRowSelectionAllowed(false); // no se pueden seleccionar filas completas
+	    tablaNumeros.setFont(new Font("Segoe UI", Font.BOLD, 14));
+
+	    JScrollPane scroll = new JScrollPane(tablaNumeros); // Scrollpanel por si no cabe
+	    scroll.setPreferredSize(new Dimension(600, 105));
+	    scroll.setMaximumSize(new Dimension(2000, 105)); // maximo que se puede ampliar la ventana
+
+	    return scroll;
 	}
 
 	    
