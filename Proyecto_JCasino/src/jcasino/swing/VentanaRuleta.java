@@ -48,7 +48,7 @@ public class VentanaRuleta extends JFrame {
 		this.ruleta = casino.getRuleta();
 
 		setTitle("Ruleta");
-		setSize(800, 650);
+		setSize(900, 780);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLocationRelativeTo(null);
 
@@ -65,15 +65,22 @@ public class VentanaRuleta extends JFrame {
 		JPanel panelMarcador = new JPanel();
 		panelMarcador.setBackground(colorFondo);
 		panelMarcador.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
+		
+		// Imagen de la ruleta
+		ImageIcon imagenRuleta = new ImageIcon("resources/imagenes/ruleta.png");
+
+		JLabel labelImagenRuleta = new JLabel(imagenRuleta);
+
+		panelMarcador.add(labelImagenRuleta);
 
 		// Etiqueta para el numero ganador
 		JLabel labelNumeroGanador = new JLabel("?");
-		labelNumeroGanador.setFont(new Font("Segoe UI", Font.BOLD, 80));
+		labelNumeroGanador.setFont(new Font("Segoe UI", Font.BOLD, 48));
 		labelNumeroGanador.setForeground(Color.WHITE);
 		labelNumeroGanador.setOpaque(true); // Lo ponemos para que el fondo del texto se pinte7
 		labelNumeroGanador.setBackground(Color.GRAY);
 		labelNumeroGanador.setHorizontalAlignment(SwingConstants.CENTER);
-		labelNumeroGanador.setPreferredSize(new Dimension(150, 150)); // Hacemos un cuadrado grande para mostrar el
+		labelNumeroGanador.setPreferredSize(new Dimension(100, 100)); // Hacemos un cuadrado grande para mostrar el
 																		// numero
 
 		panelMarcador.add(labelNumeroGanador);
