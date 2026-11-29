@@ -151,14 +151,14 @@ public class BaseDeDatos {
 	                String contrasenna = rs.getString("contrasenna");
 	                String tipo = rs.getString("tipo");
 
-	                if ("ADMIN".equals(tipo)) {
+	                if ("ADMIN".equals(tipo)) { // Si la columna es tipo admin, creamos uno
 
 	                    return new Administrador(
 	                            usuario, nombre, apellidos, edad,
 	                            genero, telefono, correo, contrasenna
 	                    );
 
-	                } else {
+	                } else { // Si no es admin, creamos un jugador 
 
 	                    Jugador jugador = new Jugador(
 	                            usuario, nombre, apellidos, edad,
