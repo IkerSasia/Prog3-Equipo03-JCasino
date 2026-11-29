@@ -1,5 +1,6 @@
 package jcasino.dominio;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 public class Ruleta extends Juego{
@@ -7,20 +8,32 @@ public class Ruleta extends Juego{
 	private Random giro;
 	private String colorApostado;
 	private int numeroGanador;
+	 private ArrayList<Integer> numerosApostados;
 	
 	public Ruleta(String nombre, double apuestaMinima) {
 		super(nombre, apuestaMinima);
 		this.giro = new Random();
 		this.colorApostado = "";
 		this.numeroGanador = -1;
+		numerosApostados = new ArrayList<Integer>(); // Añadimos un arraylist con los num apostados
 	}
 	
 
 	public String getColorApostado() {
 		return colorApostado;
 	}
-	public void setColorApostado(String colorApostado) {
-		this.colorApostado = colorApostado;
+	
+	 // Elegir un color elimina la selección de números.
+	public void setColorApostado(String color) {
+		 if (!"ROJO".equals(color)
+	                && !"NEGRO".equals(color)
+	                && !"VERDE".equals(color)) {
+
+	            throw new IllegalArgumentException("Elige un color válido.");
+	        }
+
+	        colorApostado = color;
+	        numerosApostados.clear();
 	}
 
 	public int getNumeroGanador() {
@@ -28,14 +41,12 @@ public class Ruleta extends Juego{
 	}
 	
 	public String getColorGanador() {
-		if(numeroGanador == 0) {
-			return "VERDE";
-		}else if (numeroGanador % 2 == 0) {
-			return "ROJO";
-		}else {
-			return "NEGRO";
-		}
+		 return colorApostado;
 	}
+	
+	public ArrayList<Integer> getNumerosApostados() {
+        return new ArrayList<Integer>(numerosApostados);
+    }
 
 
 	//--------------------------------------------------------------//
