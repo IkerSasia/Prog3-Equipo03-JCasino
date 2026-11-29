@@ -1,11 +1,13 @@
 package jcasino.db;
 
 import java.sql.Connection;
+
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.PreparedStatement;
 import jcasino.dominio.Jugador;
+import jcasino.dominio.Administrador;
 
 public class BaseDeDatos {
 	private Connection conn;
@@ -94,6 +96,31 @@ public class BaseDeDatos {
 
 	    try (Statement stat = conn.createStatement()) {
 	        stat.executeUpdate(sql);
+	    }
+	}
+	
+	// Creamos metodo para añadir el admin
+	
+	public int insertarAdministrador(Administrador admin)
+	        throws SQLException {
+
+	    String plantilla = "INSERT INTO usuarios "
+	            + "(nombre_usuario, nombre, apellidos, edad, genero, "
+	            + "telefono, correo, contrasenna, tipo) "
+	            + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'ADMIN')";
+
+	    try (PreparedStatement stat = conn.prepareStatement(plantilla)) {
+
+	        stat.setString(1, admin.getNombreUsuario());
+	        stat.setString(2, admin.getNombre());
+	        stat.setString(3, admin.getApellidos());
+	        stat.setInt(4, admin.getEdad());
+	        stat.setString(5, admin.getGenero());
+	        stat.setString(6, admin.getTelefono());
+	        stat.setString(7, admin.getCorreo());
+	        stat.setString(8, admin.getContrasenna());
+
+	        return stat.executeUpdate();
 	    }
 	}
 	
