@@ -67,7 +67,7 @@ public class VentanaRuleta extends JFrame {
 		panelMarcador.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
 		
 		// Imagen de la ruleta
-		ImageIcon imagenRuleta = new ImageIcon("resources/imagenes/ruleta.png");
+		ImageIcon imagenRuleta = new ImageIcon("imag/ruleta.png");
 
 		JLabel labelImagenRuleta = new JLabel(imagenRuleta);
 
