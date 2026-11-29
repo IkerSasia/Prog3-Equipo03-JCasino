@@ -28,27 +28,6 @@ public class Main {
 			bd.crearTablas();
 			System.out.println("Tablas creadas correctamente");
 			
-			Usuario recuperado = bd.buscarUsuario("iker");
-
-			if (recuperado instanceof Jugador) {
-
-			    Jugador jugador = (Jugador) recuperado;
-
-			    jugador.setSaldo(150);
-
-			    int filas = bd.actualizarSaldo(jugador);
-
-			    System.out.println("Jugadores actualizados: " + filas);
-
-			    Jugador comprobacion = (Jugador) bd.buscarUsuario("iker");
-
-			    System.out.println(
-			            "Saldo guardado: " + comprobacion.getSaldo()
-			    );
-
-			} else {
-			    System.out.println("No se ha encontrado ese jugador");
-			}
 			
 			bd.desconectar();
 			System.out.println("Conexión cerrada correctamente");
