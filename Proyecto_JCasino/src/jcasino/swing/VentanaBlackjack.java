@@ -16,6 +16,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 import jcasino.dominio.Blackjack;
 import jcasino.dominio.Carta;
@@ -46,7 +47,7 @@ public class VentanaBlackjack extends JFrame{
 		panelPrincipal.setBackground(colorFondo);
 		panelPrincipal.setBorder(BorderFactory.createEmptyBorder(15, 35, 15, 35)); 
 			
-		//Panel SUuperior: saldo actual del jugador
+		//Panel Superior: saldo actual del jugador
 		JPanel panelSuperior = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
 		panelSuperior.setBackground(colorFondo);
 		
@@ -70,7 +71,7 @@ public class VentanaBlackjack extends JFrame{
 		
 		
 		//Zona del Crupier
-		JPanel panelCrupier = new JPanel();
+		JPanel panelCrupier = new JPanel(new BorderLayout());
 		panelCrupier.setBackground(colorFondo);
 		
 		JLabel labelCrupier = new JLabel("CRUPIER", SwingConstants.CENTER);
@@ -84,7 +85,7 @@ public class VentanaBlackjack extends JFrame{
 		
 		panelCrupier.add(labelCrupier, BorderLayout.NORTH);
 		panelCrupier.add(panelCartasCrupier, BorderLayout.CENTER);
-		panelJuego.add(labelCrupier, BorderLayout.NORTH);
+		panelJuego.add(panelCrupier, BorderLayout.NORTH);
 		
 		
 		//Zona central para los mensajes de la partida
@@ -215,22 +216,62 @@ public class VentanaBlackjack extends JFrame{
 			}
 		});
 		
-		//Acción para Plantarse
-		botonPlantarse.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				botonPedir.setEnabled(false);
-				botonPlantarse.setEnabled(false);
-				
-				blackjack.plantarse(jugador);
-				labelCrupier.setText("CRUPIER: "+blackjack.getPuntosCrupier());
-				actualizarCartas(panelCartasCrupier, blackjack.getManoCrupier(), false);
-				labelCentral.setText(blackjack.getResultado());
-				labelSaldo.setText("Saldo actual: "+ jugador.getSaldo()+ " €");
-				
-				botonJugar.setEnabled(true);
-			}
-		});
+		// Acción para Plantarse (con hilo para que el crupier robe carta a carta)
+			botonPlantarse.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					// Bloqueamos todos los botones mientras dura el turno del crupier
+					botonPedir.setEnabled(false);
+					botonPlantarse.setEnabled(false);
+					botonJugar.setEnabled(false);
+					botonSalir.setEnabled(false);
+					labelCentral.setText("Turno del crupier...");
+
+					Thread hiloCrupier = new Thread(new Runnable() {
+						@Override
+						public void run() {
+							try {
+								// 1. Destapamos la segunda carta oculta del crupier
+								SwingUtilities.invokeLater(new Runnable() {
+									@Override
+									public void run() {
+										labelCrupier.setText("CRUPIER: " + blackjack.getPuntosCrupier());
+										actualizarCartas(panelCartasCrupier, blackjack.getManoCrupier(), false);
+									}
+								});
+								Thread.sleep(800);
+								// 2. El crupier va robando carta a carta mientras tenga menos de 17
+								while (blackjack.crupierRoba()) {
+									blackjack.crupierRobaCarta();
+										SwingUtilities.invokeLater(new Runnable() {
+										@Override
+										public void run() {
+											labelCrupier.setText("CRUPIER: " + blackjack.getPuntosCrupier());
+											actualizarCartas(panelCartasCrupier, blackjack.getManoCrupier(), false);
+										}
+									});
+										Thread.sleep(800);
+								}
+								// 3. Resolvemos la ronda y actualizamos resultado, saldo y botones
+								blackjack.resolverRonda(jugador);
+								SwingUtilities.invokeLater(new Runnable() {
+									@Override
+									public void run() {
+										labelCentral.setText(blackjack.getResultado());
+										labelSaldo.setText("Saldo actual: " + jugador.getSaldo() + " €");
+										botonJugar.setEnabled(true);
+										botonSalir.setEnabled(true);
+									}
+								});
+
+							} catch (InterruptedException ex) {
+								Thread.currentThread().interrupt();
+							}
+						}
+					});
+					hiloCrupier.start();
+				}
+			});
 		
 		// Añadimos la acción de volver al menú al botón de salir
 		botonSalir.addActionListener(new ActionListener() {
