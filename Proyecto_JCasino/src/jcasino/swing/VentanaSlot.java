@@ -140,30 +140,23 @@ public class VentanaSlot extends JFrame {
 		
 		//Jtable para visualizar la tabla en la ventana slot
 		JTable tablaPremios = new JTable(modeloTabla);
-		tablaPremios.setRowHeight(24);
-		tablaPremios.setBackground(new Color(35,35,35));
-		tablaPremios.setForeground(Color.WHITE);
-		tablaPremios.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-		tablaPremios.getTableHeader().setBackground(new Color(25, 25, 25));
-		tablaPremios.getTableHeader().setForeground(Color.YELLOW);
+		tablaPremios.setRowHeight(24); // Fijamos la altura de cada fila en 24
+		tablaPremios.setBackground(new Color(35,35,35)); //color de fondo gris oscuro a las celdas de la tabla
+		tablaPremios.setForeground(Color.WHITE); //texto de las celdas en color blanco
+		tablaPremios.setFont(new Font("Segoe UI", Font.PLAIN, 12)); 
+		tablaPremios.getTableHeader().setBackground(new Color(25, 25, 25)); //color de fondo de la cabecera de columnas, tono aún más oscuro
+		tablaPremios.getTableHeader().setForeground(Color.YELLOW); //texto de las cabeceras en amarillo para destacar los títulos de columna
 		tablaPremios.getTableHeader().setReorderingAllowed(false); // Impedimos que el usuario arrastre y cambie el orden de las columnas
 	
-		JScrollPane scrollTabla = new JScrollPane(tablaPremios); 
+		JScrollPane scrollTabla = new JScrollPane(tablaPremios);  //JScrollPane para que se vean las cabeceras y haya barra de desplazamiento si hace falta
 		scrollTabla.setPreferredSize(new Dimension(235,0));
 		scrollTabla.setBorder(BorderFactory.createLineBorder(new Color(80, 80, 80), 1));
 		
 		
 		// Añadimos el JScrollPane al lado derecho de la ventana (BorderLayout.EAST) para que se adapte al redimensionar
 		add(scrollTabla, BorderLayout.EAST);
-		
-		
-		
-		
-		
-		
-		
-		
-		
+		//Viewport del JScrollPane oscuro para evitar el hueco claro debajo de las filas del JTable
+		scrollTabla.getViewport().setBackground(new Color(35, 35, 35));
 		
 		
 		
