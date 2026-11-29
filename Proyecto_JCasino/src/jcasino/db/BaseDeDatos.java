@@ -5,6 +5,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDateTime;
 import java.sql.PreparedStatement;
 import jcasino.dominio.Jugador;
 import jcasino.dominio.Administrador;
@@ -200,6 +201,49 @@ public class BaseDeDatos {
 		try (PreparedStatement stat = conn.prepareStatement(plantilla)) {
 
 	        stat.setString(1, nombreUsuario);
+
+	        return stat.executeUpdate();
+	    }
+	}
+	
+	// Metodo para guardar movimientos 
+	
+	public int guardarMovimiento(Jugador jugador, String tipo,
+	        String juego, double importe, String detalle) throws SQLException {
+
+	    int idUsuario;
+
+	    String buscarId = "SELECT id FROM usuarios "
+	            + "WHERE nombre_usuario = ? AND tipo = 'JUGADOR'";
+
+	    try (PreparedStatement stat = conn.prepareStatement(buscarId)) {
+
+	        stat.setString(1, jugador.getNombreUsuario());
+
+	        try (ResultSet rs = stat.executeQuery()) {
+
+	            if (!rs.next()) {
+	                throw new SQLException("No se encuentra el jugador en la base de datos");
+	            }
+
+	            idUsuario = rs.getInt("id");
+	        }
+	    }
+
+	    String plantilla = "INSERT INTO movimientos "
+	            + "(usuario_id, fecha, tipo, juego, importe, "
+	            + "saldo_posterior, detalle) "
+	            + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+	    try (PreparedStatement stat = conn.prepareStatement(plantilla)) {
+
+	        stat.setInt(1, idUsuario);
+	        stat.setString(2, LocalDateTime.now().toString());
+	        stat.setString(3, tipo);
+	        stat.setString(4, juego);
+	        stat.setDouble(5, importe);
+	        stat.setDouble(6, jugador.getSaldo());
+	        stat.setString(7, detalle);
 
 	        return stat.executeUpdate();
 	    }
