@@ -27,6 +27,10 @@ import jcasino.dominio.Ruleta;
 import javax.swing.JTable;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
+import java.awt.Component;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import javax.swing.table.DefaultTableCellRenderer;
 
 public class VentanaRuleta extends JFrame {
 	
@@ -235,6 +239,8 @@ public class VentanaRuleta extends JFrame {
 		
 	}
 	
+	// Contenido entrega 2
+	
 	private JScrollPane crearTablaNumeros() {
 		Object[][] datos = new Object[3][13]; // 3 filas, 13columnas
 
@@ -262,6 +268,35 @@ public class VentanaRuleta extends JFrame {
 	    tablaNumeros.setRowHeight(32); // 32 pixeles de alto
 	    tablaNumeros.setRowSelectionAllowed(false); // no se pueden seleccionar filas completas
 	    tablaNumeros.setFont(new Font("Segoe UI", Font.BOLD, 14));
+	    
+	 // Conectamos cada clic con la lista de números apostados
+	    tablaNumeros.addMouseListener(new MouseAdapter() {
+
+	        @Override
+	        public void mouseClicked(MouseEvent e) {
+	        	
+	        	// Recoger la info de que casilla se pulsa
+	            int fila = tablaNumeros.rowAtPoint(e.getPoint());
+	            int columna = tablaNumeros.columnAtPoint(e.getPoint());
+	            
+	            // Los huecos de al lado del 0 no cuentan
+	            if (fila < 0 || columna < 0) {
+	                return;
+	            }
+	            
+	            //Leemos el contenido de la casilla
+	            Object valor = tablaNumeros.getValueAt(fila, columna);
+
+	            // Los dos huecos junto al cero no contienen un número.
+	            if (valor != null) {
+	                int numero = (Integer) valor;
+	                
+	                // Actualizamos la tabla con las selecciones guardas
+	                ruleta.seleccionarNumero(numero);
+	                tablaNumeros.repaint();
+	            }
+	        }
+	    });
 
 	    JScrollPane scroll = new JScrollPane(tablaNumeros); // Scrollpanel por si no cabe
 	    scroll.setPreferredSize(new Dimension(600, 105));
