@@ -17,6 +17,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
+import javax.swing.table.DefaultTableModel;
 
 import jcasino.dominio.Casino;
 import jcasino.dominio.Jugador;
@@ -122,6 +123,18 @@ public class VentanaSlot extends JFrame {
 				{"Pareja igual", "Doble", "x2 apuesta"}
 		};
 		
+		// Creamos el modelo de datos de la tabla pasándole las filas y las columnas
+		DefaultTableModel modeloTabla = new DefaultTableModel(filas,columnas) {
+
+			@Override
+			public boolean isCellEditable(int row, int column) {
+				
+				return false; //Evita que el jugador edite las celdas de premios al hacer doble click
+			}
+			
+			
+		};
+	
 		
 		
 		
