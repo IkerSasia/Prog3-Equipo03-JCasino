@@ -211,7 +211,16 @@ public class BaseDeDatos {
 	// Metodo para guardar movimientos 
 	
 	public int guardarMovimiento(Jugador jugador, String tipo,
-	        String juego, double importe, String detalle) throws SQLException {
+	        String juego, double importe, String detalle)
+	        throws SQLException {
+
+	    return guardarMovimiento(jugador, tipo, juego, importe,
+	            detalle, jugador.getSaldo());
+	}
+
+	public int guardarMovimiento(Jugador jugador, String tipo,
+	        String juego, double importe, String detalle,
+	        double saldoPosterior) throws SQLException {
 
 	    int idUsuario;
 
@@ -244,7 +253,7 @@ public class BaseDeDatos {
 	        stat.setString(3, tipo);
 	        stat.setString(4, juego);
 	        stat.setDouble(5, importe);
-	        stat.setDouble(6, jugador.getSaldo());
+	        stat.setDouble(6, saldoPosterior);
 	        stat.setString(7, detalle);
 
 	        return stat.executeUpdate();

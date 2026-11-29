@@ -33,6 +33,8 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.Component;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.sql.SQLException;
+
 import javax.swing.table.DefaultTableCellRenderer;
 
 public class VentanaRuleta extends JFrame {
@@ -232,7 +234,15 @@ public class VentanaRuleta extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				try {
 					double apuesta = Double.parseDouble(txtCantidad.getText().trim());
+
+					double saldoAnterior = jugador.getSaldo();
+					double costeTotal = ruleta.calcularCosteTotal(apuesta);
+
 					double premio = ruleta.jugar(apuesta, jugador);
+
+					casino.guardarResultadoJuego(jugador, "Ruleta",
+					        saldoAnterior, costeTotal, premio,
+					        "Número ganador: " + ruleta.getNumeroGanador());
 
 					labelNumeroGanador.setText(String.valueOf(ruleta.getNumeroGanador()));
 
@@ -255,6 +265,9 @@ public class VentanaRuleta extends JFrame {
 					JOptionPane.showMessageDialog(VentanaRuleta.this, "Introduce una cantidad válida");
 				} catch (IllegalArgumentException | IllegalStateException e2) {
 					JOptionPane.showMessageDialog(VentanaRuleta.this, e2.getMessage());
+				} catch (SQLException ex) {
+				    JOptionPane.showMessageDialog(VentanaRuleta.this,
+				            "No se ha podido guardar completamente la partida en la BD");
 				}
 
 			}

@@ -184,6 +184,34 @@ public class Casino {
 		}
 	}
 	
+	// Guardar el resultado de una partida
+	public void guardarResultadoJuego(Jugador jugador, String juego,
+	        double saldoAnterior, double costeTotal, double premio,
+	        String detalle) throws SQLException {
+
+	    try {
+	        guardarSaldo(jugador);
+
+	    } catch (SQLException ex) {
+	        jugador.setSaldo(saldoAnterior);
+	        throw ex;
+	    }
+
+	    // Registrar la apuesta
+	    if (bd.guardarMovimiento(jugador, "APUESTA", juego,
+	            -costeTotal, detalle, saldoAnterior - costeTotal) == 0) {
+
+	        throw new SQLException("No se ha podido guardar la apuesta");
+	    }
+
+	    // Registrar el premio, si existe
+	    if (premio > 0) {
+
+	        guardarMovimiento(jugador, "PREMIO", juego,
+	                premio, detalle);
+	    }
+	}
+	
 	// Obtener el historial de movimientos de un jugador
 	public ArrayList<Movimiento> obtenerMovimientos(Jugador jugador)
 	        throws SQLException {

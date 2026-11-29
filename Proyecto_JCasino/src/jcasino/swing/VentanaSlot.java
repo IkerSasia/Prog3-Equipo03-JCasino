@@ -8,6 +8,7 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.SQLException;
 import java.util.Random;
 
 import javax.swing.BorderFactory;
@@ -246,7 +247,15 @@ public class VentanaSlot extends JFrame {
 				
 				try {
 					double apuesta = Double.parseDouble(txtApuesta.getText().trim());
-					double premio = slot.jugar(apuesta, jugador);
+
+				    double saldoAnterior = jugador.getSaldo();
+
+				    double premio = slot.jugar(apuesta, jugador);
+
+				    casino.guardarResultadoJuego(jugador, "Slot",
+				            saldoAnterior, apuesta, premio,
+				            "Combinación: " + slot.getRanura1() + " - "
+				            + slot.getRanura2() + " - " + slot.getRanura3());
 					
 					girando = true; // Marcamos que empieza el giro
 					botonGirar.setEnabled(false); // Deshabilitamos el botón de girar para que no se pulse mientras dura la animación
@@ -309,6 +318,11 @@ public class VentanaSlot extends JFrame {
 					JOptionPane.showMessageDialog(VentanaSlot.this, "Introduce una cantidad valida");
 				} catch (IllegalArgumentException | IllegalStateException e2) {
 					JOptionPane.showMessageDialog(VentanaSlot.this, e2.getMessage());
+				} catch (SQLException ex) {
+				    labelSaldo.setText("Saldo actual: " + jugador.getSaldo() + " €");
+
+				    JOptionPane.showMessageDialog(VentanaSlot.this,
+				            "No se ha podido guardar completamente la partida en la BD");
 				}
 				
 			}
