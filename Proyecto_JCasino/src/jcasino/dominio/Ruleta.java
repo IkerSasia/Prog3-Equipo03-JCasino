@@ -150,6 +150,28 @@ public class Ruleta extends Juego{
 	            throw new IllegalArgumentException(
 	                    "La cantidad introducida es demasiado grande.");
 	        }
+	        
+	        if (!jugador.retirarSaldo(costeTotal)) {
+	            throw new IllegalStateException(
+	                    "Saldo insuficiente. La apuesta total cuesta "
+	                    + costeTotal + " €.");
+	        }
+	        
+	        numeroGanador = giro.nextInt(37);
+
+	        double premio = 0;
+
+	        if (!numerosApostados.isEmpty()) {
+	            if (numerosApostados.contains(numeroGanador)) {
+	                premio = cantidadApostada * 36;
+	            }
+	        } else if (colorApostado.equals(getColorGanador())) {
+	            if (colorApostado.equals("VERDE")) {
+	                premio = cantidadApostada * 36;
+	            } else {
+	                premio = cantidadApostada * 2;
+	            }
+	        }
 		 return 0;
 		}
 }
