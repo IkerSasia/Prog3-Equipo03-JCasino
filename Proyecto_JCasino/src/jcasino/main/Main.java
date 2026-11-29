@@ -15,13 +15,17 @@ public class Main {
 
 	public static void main(String[] args) {
 		
-BaseDeDatos bd = new BaseDeDatos();
+		BaseDeDatos bd = new BaseDeDatos();
 		
 		
 		// Try and catch para comprobar que se establece correctamente la conexión y tratar errores 
 		try {
 			bd.conectar();
 			System.out.println("Conexión establecida correctamente");
+			
+			bd.crearTablas();
+			System.out.println("Tablas creadas correctamente");
+				
 			
 			bd.desconectar();
 			System.out.println("Conexión cerrada correctamente");
