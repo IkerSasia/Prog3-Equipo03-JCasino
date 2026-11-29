@@ -26,6 +26,8 @@ import javax.swing.JTextField;
 import jcasino.dominio.Casino;
 import jcasino.dominio.Jugador;
 
+import java.sql.SQLException;
+
 public class VentanaRegistro extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -148,16 +150,16 @@ public class VentanaRegistro extends JFrame {
 		JPanel panelSur = new JPanel(new FlowLayout());
 		panelSur.setBackground(colorFondo);
 		
-		JButton botonRegistrar = new JButton("CREAR CUENTA");
+		JButton botonRegistrar = new JButton("Crear Cuenta");
 		botonRegistrar.setFont(new Font("Segoe UI", Font.BOLD, 14));
-		botonRegistrar.setBackground(new Color(46, 139, 87)); // Verde Casino
+		botonRegistrar.setBackground(new Color(40, 120, 80)); // Verde Casino
 		botonRegistrar.setForeground(Color.WHITE);
 		botonRegistrar.setFocusPainted(false); // Quitar el recuadro que le sale al texto del boton al hacer clic
 		botonRegistrar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		
 		JButton botonVolver = new JButton("Volver");
 		botonVolver.setFont(new Font("Segoe UI", Font.BOLD, 14));
-		botonVolver.setBackground(new Color(46, 139, 87)); 
+		botonVolver.setBackground(new Color(70, 70, 70)); 
 		botonVolver.setForeground(Color.WHITE);
 		botonVolver.setFocusPainted(false);
 		botonVolver.setCursor(new Cursor(Cursor.HAND_CURSOR)); // Cambiar la forma del cursor al estar encima del boton
@@ -189,12 +191,26 @@ public class VentanaRegistro extends JFrame {
 				}
 				Jugador nuevoJugador = new Jugador(usuario,nombre,apellidos,18,genero,"","",contrasena);
 				
-				if (casino.registrarUsuarios(nuevoJugador)) {
-					JOptionPane.showMessageDialog(VentanaRegistro.this, "Cuenta creada correctamente");
-					new VentanaInicioSesion(casino);
-					dispose();
-				}else {
-					JOptionPane.showMessageDialog(VentanaRegistro.this, "El nombre de usuario ya existe");
+				try {
+
+				    if (casino.registrarUsuarios(nuevoJugador)) {
+
+				        JOptionPane.showMessageDialog(VentanaRegistro.this,
+				                "Cuenta creada correctamente");
+
+				        new VentanaInicioSesion(casino);
+				        dispose();
+
+				    } else {
+
+				        JOptionPane.showMessageDialog(VentanaRegistro.this,
+				                "El nombre de usuario ya existe");
+				    }
+
+				} catch (SQLException ex) {
+
+				    JOptionPane.showMessageDialog(VentanaRegistro.this,
+				            "Error al registrar el usuario en la base de datos");
 				}
 			}
 		});

@@ -20,6 +20,8 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
+import java.sql.SQLException;
+
 import jcasino.dominio.Casino;
 import jcasino.dominio.Jugador;
 import jcasino.dominio.Usuario;
@@ -93,14 +95,14 @@ public class VentanaInicioSesion extends JFrame {
 		JPanel panelSur = new JPanel(new FlowLayout()); 
 		panelSur.setBackground(colorFondo);
 		// Creamos los botones 
-		JButton botonInicioSesion = new JButton("Iniciar Sesión");
-		JButton botonRegistrarse = new JButton("Registrarse");
+		JButton botonInicioSesion = new JButton("INICIAR SESIÓN");
+		JButton botonRegistrarse = new JButton("REGISTRARSE");
 		botonInicioSesion.setFocusPainted(false);
 		botonRegistrarse.setFocusPainted(false);
 		
-		botonInicioSesion.setBackground(new Color(46, 139, 87));
+		botonInicioSesion.setBackground(new Color(40, 120, 80));
 		botonInicioSesion.setForeground(Color.WHITE);
-		botonRegistrarse.setBackground(new Color(46, 139, 87));
+		botonRegistrarse.setBackground(new Color(40, 120, 80));
 		botonRegistrarse.setForeground(Color.WHITE);
 		
 		Font fuenteBotones = new Font("Segoe UI", Font.BOLD, 14);
@@ -130,16 +132,31 @@ public class VentanaInicioSesion extends JFrame {
 					JOptionPane.showMessageDialog(VentanaInicioSesion.this, "Rellena usuario y contraseña");
 					return;
 				}
-				Usuario u = casino.iniciarSesion(usuario, contrasenna);
 				
-				if (u == null) {
-					JOptionPane.showMessageDialog(VentanaInicioSesion.this, "Usuario o contraseña incorrectos");
-				}else if(u instanceof Jugador){
-					new VentanaMenuJuegos(casino, (Jugador) u);
-					dispose();
-				}else {
-					new VentanaAdmin(casino);
-					dispose();
+				try {
+
+				    Usuario u = casino.iniciarSesion(usuario, contrasenna);
+
+				    if (u == null) {
+
+				        JOptionPane.showMessageDialog(VentanaInicioSesion.this,
+				                "Usuario o contraseña incorrectos");
+
+				    } else if (u instanceof Jugador) {
+
+				        new VentanaMenuJuegos(casino, (Jugador) u);
+				        dispose();
+
+				    } else {
+
+				        new VentanaAdmin(casino);
+				        dispose();
+				    }
+
+				} catch (SQLException ex) {
+
+				    JOptionPane.showMessageDialog(VentanaInicioSesion.this,
+				            "Error al consultar la base de datos");
 				}
 			}
 		});

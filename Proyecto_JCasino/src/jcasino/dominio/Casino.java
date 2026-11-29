@@ -1,13 +1,17 @@
 package jcasino.dominio;
 
 import java.util.ArrayList;
+import jcasino.db.BaseDeDatos;
+import java.sql.SQLException;
 
 public class Casino {
 	
 	private ArrayList<Usuario> listaUsuarios;
 	private ArrayList<Juego> listaJuegos;
+	private BaseDeDatos bd;
 	
-	public Casino() {
+	public Casino(BaseDeDatos bd) {
+		this.bd = bd;
 		this.listaUsuarios = new ArrayList<Usuario>();
 		this.listaJuegos = new ArrayList<Juego>();
 		cargarJuegosPorDefecto();
@@ -16,11 +20,11 @@ public class Casino {
 	
 	private void cargarJuegosPorDefecto() {
 		this.listaJuegos.add(new Slot("Tragaperras", 2.0));
-		this.listaJuegos.add(new Ruleta("Ruleta", 5.0));
+		this.listaJuegos.add(new Ruleta("Ruleta", 1.0));
 		this.listaJuegos.add(new Blackjack("Blackjack", 2.0));
 	}
 	
-	public ArrayList<Usuario> getLisUsuarios(){
+	public ArrayList<Usuario> getListaUsuarios(){
 		return listaUsuarios;
 	}
 	
@@ -64,34 +68,57 @@ public class Casino {
 	
 	
 	//Método para registrar nuevos usuarios
-	public boolean registrarUsuarios(Usuario nuevoUsuario) {
+	public boolean registrarUsuarios(Usuario nuevoUsuario) throws SQLException{
+		Usuario existente = bd.buscarUsuario(nuevoUsuario.getNombreUsuario());
 		
-		//Recorremos la lista para comprobar si existe el usuario
-		for (Usuario u : listaUsuarios) {
-			//En caso de que exista devolvemos un false
-			if (u.getNombreUsuario().equals(nuevoUsuario.getNombreUsuario())) {
-				return false;
-			}
+		if (existente != null) {
+			sincronizarUsuario(existente);
+			return false;
 		}
 		
-		//Si en el for no se ha encontrado ninguna coincidencia se devuelve un true y se añade el nuevo usuario a la lista
-		listaUsuarios.add(nuevoUsuario);
-		return true;
+		int resultado = 0;
+		
+		if (nuevoUsuario instanceof Jugador) {
+			resultado = bd.insertarUsuario((Jugador) nuevoUsuario);
+		} else if (nuevoUsuario instanceof Administrador) {
+			resultado = bd.insertarAdministrador((Administrador) nuevoUsuario);
+		}
+		
+		if (resultado > 0) {
+			sincronizarUsuario(nuevoUsuario);
+			return false;
+		}
+		
+		return false;
+		
 	}
 	
 	
 	//Método para iniciar sesión
-	public Usuario iniciarSesion(String nombreUsuario, String contrasenna) {
+	public Usuario iniciarSesion(String nombreUsuario, String contrasenna)  
+			throws SQLException {
 		
-		//Recorremos la lista en busca del usuario y su contraseña
-		for (Usuario u : listaUsuarios) {
-			//Si las creedenciales coinciden devolvemos el Uusario
-			if (u.getNombreUsuario().equals(nombreUsuario) && u.getContrasenna().equals(contrasenna)) {
-				return u;
+		Usuario usuario = bd.buscarUsuario(nombreUsuario);
+		
+		if (usuario != null && usuario.getContrasenna().equals(contrasenna)) {
+			sincronizarUsuario(usuario);
+			return usuario;
+		}
+		
+		return null;
+	}
+	
+	private void sincronizarUsuario(Usuario usuario) {
+		for (int i = 0; i < listaUsuarios.size(); i++) {
+			Usuario u = listaUsuarios.get(i);
+			
+			if (u.getNombreUsuario().equals(usuario.getNombreUsuario())) {
+				listaUsuarios.set(i, usuario);
+				return;
 			}
 		}
-		//En caso de que no se encuentren coincidencias en los valores, devolveremos un null
-		return null;
+		
+		listaUsuarios.add(usuario);
 	}
 	
 	
