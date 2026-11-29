@@ -7,6 +7,7 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
@@ -174,19 +175,44 @@ public class VentanaBlackjack extends JFrame{
 
 				try {
 					double apuesta = Double.parseDouble(entrada.trim());
-					blackjack.jugar(apuesta, jugador);
+
+				    double saldoAnterior = jugador.getSaldo();
+
+				    blackjack.jugar(apuesta, jugador);
+
+				    try {
+				        casino.guardarSaldo(jugador);
+
+				    } catch (SQLException ex) {
+				        jugador.setSaldo(saldoAnterior);
+				        blackjack.cancelarRonda();
+
+				        JOptionPane.showMessageDialog(VentanaBlackjack.this,
+				                "No se ha podido guardar el saldo");
+				        return;
+				    }
+
+				    try {
+				        casino.guardarMovimiento(jugador, "APUESTA",
+				                "Blackjack", -apuesta, "Inicio de ronda");
+
+				    } catch (SQLException ex) {
+				        JOptionPane.showMessageDialog(VentanaBlackjack.this,
+				                "Saldo guardado, pero no se ha registrado la apuesta");
+				    }
 					
 					labelSaldo.setText("Saldo actual: "+ jugador.getSaldo());
 					labelJugador.setText("JUGADOR: " + blackjack.getPuntosJugador());
 					labelCrupier.setText("CRUPIER: " + blackjack.getManoCrupier().get(0).getPuntos()+ " + ?");
 					
 					actualizarCartas(panelCartasJugador, blackjack.getManoJugador(), false);
-					actualizarCartas(panelCartasCrupier, blackjack.getManoJugador(), true);
+					actualizarCartas(panelCartasCrupier, blackjack.getManoCrupier(), true);
 					
 					labelCentral.setText("¿Pides carta o te plantas?");
 					botonJugar.setEnabled(false);
 					botonPedir.setEnabled(true);
 					botonPlantarse.setEnabled(true);
+					botonSalir.setEnabled(false);
 					
 				} catch (NumberFormatException e2) {
 					JOptionPane.showMessageDialog(VentanaBlackjack.this, "Introduce una cantidad válida.");
@@ -212,6 +238,7 @@ public class VentanaBlackjack extends JFrame{
 					botonPedir.setEnabled(false);
 					botonPlantarse.setEnabled(false);
 					botonJugar.setEnabled(true); // Al pasarse de 21, la ronda acaba y le permitimos volver a jugar
+					botonSalir.setEnabled(true);
 				}
 			}
 		});
@@ -253,15 +280,49 @@ public class VentanaBlackjack extends JFrame{
 										Thread.sleep(800);
 								}
 								// 3. Resolvemos la ronda y actualizamos resultado, saldo y botones
-								blackjack.resolverRonda(jugador);
 								SwingUtilities.invokeLater(new Runnable() {
-									@Override
-									public void run() {
-										labelCentral.setText(blackjack.getResultado());
-										labelSaldo.setText("Saldo actual: " + jugador.getSaldo() + " €");
-										botonJugar.setEnabled(true);
-										botonSalir.setEnabled(true);
-									}
+								    @Override
+								    public void run() {
+
+								        double saldoAnterior = jugador.getSaldo();
+
+								        double premio = blackjack.resolverRonda(jugador);
+
+								        labelCentral.setText(blackjack.getResultado());
+
+								        if (premio > 0) {
+
+								            try {
+								                casino.guardarSaldo(jugador);
+
+								            } catch (SQLException ex) {
+								                jugador.setSaldo(saldoAnterior);
+
+								                labelCentral.setText("No se ha podido guardar el premio");
+								                labelSaldo.setText("Saldo actual: " + jugador.getSaldo() + " €");
+
+								                botonJugar.setEnabled(true);
+								                botonSalir.setEnabled(true);
+
+								                JOptionPane.showMessageDialog(VentanaBlackjack.this,
+								                        "Error al guardar el premio");
+								                return;
+								            }
+
+								            try {
+								                casino.guardarMovimiento(jugador, "PREMIO",
+								                        "Blackjack", premio, blackjack.getResultado());
+
+								            } catch (SQLException ex) {
+								                JOptionPane.showMessageDialog(VentanaBlackjack.this,
+								                        "Saldo guardado, pero no se ha registrado el premio");
+								            }
+								        }
+
+								        labelSaldo.setText("Saldo actual: " + jugador.getSaldo() + " €");
+								        botonJugar.setEnabled(true);
+								        botonSalir.setEnabled(true);
+								    }
 								});
 
 							} catch (InterruptedException ex) {
@@ -345,4 +406,5 @@ public class VentanaBlackjack extends JFrame{
 		panelCarta.add(labelDorso, BorderLayout.CENTER);
 		return panelCarta;
 	}
+	
 }

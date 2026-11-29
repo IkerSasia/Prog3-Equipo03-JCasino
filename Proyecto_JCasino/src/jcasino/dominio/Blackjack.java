@@ -186,4 +186,12 @@ public class Blackjack extends Juego{
 		}
 		return resolverRonda(jugador);
 	}
+	
+	public void cancelarRonda() {
+	    rondaActiva = false;
+	    apuestaActual = 0;
+	    manoJugador.clear();
+	    manoCrupier.clear();
+	    resultado = "";
+	}
 }
