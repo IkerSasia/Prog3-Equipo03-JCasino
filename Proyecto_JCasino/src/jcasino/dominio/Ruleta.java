@@ -60,6 +60,24 @@ public class Ruleta extends Juego{
             numerosApostados.add(numero);
         }
     }
+    
+    public boolean estaSeleccionado(int numero) {
+        return numerosApostados.contains(numero);
+    }
+    
+    public void limpiarApuesta() {
+        colorApostado = "";
+        numerosApostados.clear();
+    }
+
+
+	@Override
+	public double jugar(double cantidadApostada, Jugador jugador) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+	
+	
 
 	//--------------------------------------------------------------//
 	//					FUNCIONAMIENTO DEL JUEGO					//
