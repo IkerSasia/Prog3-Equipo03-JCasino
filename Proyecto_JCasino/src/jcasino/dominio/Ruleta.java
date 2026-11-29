@@ -75,17 +75,19 @@ public class Ruleta extends Juego{
         numerosApostados.clear();
     }
 
-	
+	// IMPLEMENTACION DE FUNCION RECURSIVA PARA CALCULAR EL COSTE DE LOS NUMEROS
+    private double calcularCosteNumeros(double cantidad, int cuantos) {
+    	 if (cuantos == 0) {
+ 	        return 0;
+    	 }
+    	 
+    	 return cantidad + calcularCosteNumeros(cantidad, cuantos - 1);
+    }
+    
 	public double calcularCosteTotal(double cantidad) {
-        if (!numerosApostados.isEmpty()) {
-            return cantidad * numerosApostados.size();
-        }
-
-        if (!colorApostado.isEmpty()) {
-            return cantidad;
-        }
-
-        return 0;
+       
+		return calcularCosteNumeros(cantidad, numerosApostados.size());
+       
     }
 	
 	// Hacer que los colores no funcionen por par e impar 
