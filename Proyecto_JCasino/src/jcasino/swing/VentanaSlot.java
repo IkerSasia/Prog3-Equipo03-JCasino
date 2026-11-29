@@ -155,8 +155,16 @@ public class VentanaSlot extends JFrame {
 		
 		// Añadimos el JScrollPane al lado derecho de la ventana (BorderLayout.EAST) para que se adapte al redimensionar
 		add(scrollTabla, BorderLayout.EAST);
-		//Viewport del JScrollPane oscuro para evitar el hueco claro debajo de las filas del JTable
+		//viewport del JScrollPane oscuro para evitar el hueco claro debajo de las filas del JTable
 		scrollTabla.getViewport().setBackground(new Color(35, 35, 35));
+		
+		
+		
+		
+		
+		
+		
+		
 		
 		
 		
@@ -309,7 +317,8 @@ public class VentanaSlot extends JFrame {
 		private JLabel crearLabelRanura() {
 			JLabel label = new JLabel("", JLabel.CENTER);
 			label.setOpaque(true);
-			label.setBackground(new Color(30, 30, 30));
+			label.setBackground(Color.WHITE);
+	
 			return label;
 		}
 		
