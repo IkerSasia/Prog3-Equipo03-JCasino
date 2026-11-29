@@ -235,16 +235,28 @@ public class VentanaRuleta extends JFrame {
 	}
 	
 	private JScrollPane crearTablaNumeros() {
+		Object[][] datos = new Object[3][13]; // 3 filas, 13columnas
 
-	    Object[][] datos = new Object[3][13]; // 3 filas, 13columnas
-
-	    // El cero queda en la primera columna, en la fila central.
+	    // El cero queda en la primera columna y en la fila central
 	    datos[1][0] = 0;
 
-	    // Las otras columnas contienen los números del 1 al 36.
+	    // Las otras columnas contienen los números del 1 al 36
 	    for (int fila = 0; fila < 3; fila++) {
 	        for (int columna = 1; columna < 13; columna++) {
 	            datos[fila][columna] = columna * 3 - fila;
 	        }
 	    }
+	    
+	    DefaultTableModel modelo = new DefaultTableModel(
+	            datos, new String[13]) {
+
+	        @Override
+	        public boolean isCellEditable(int fila, int columna) {
+	            return false;
+	        }
+	    };
+		return null;
+	}
+
+	    
 }
