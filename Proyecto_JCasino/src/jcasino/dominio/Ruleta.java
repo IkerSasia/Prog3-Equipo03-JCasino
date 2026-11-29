@@ -119,5 +119,13 @@ public class Ruleta extends Juego{
 	        return "NEGRO";
 	    }
 	
+	 // Seleccionar el color ganador 
+	 public String getColorGanador() {
+	        if (numeroGanador == -1) {
+	            return "";
+	        }
+
+	        return obtenerColor(numeroGanador);
+	    }
 	
 }
