@@ -37,7 +37,8 @@ public class BaseDeDatos {
 	            + "correo TEXT, "
 	            + "contrasenna TEXT NOT NULL, "
 	            + "dni TEXT, "
-	            + "saldo REAL NOT NULL DEFAULT 0"
+	            + "saldo REAL NOT NULL DEFAULT 0, "
+	            + "tipo TEXT NOT NULL DEFAULT 'JUGADOR'"
 	            + ");";
 		
 		String sqlMovimientos = "CREATE TABLE IF NOT EXISTS movimientos ("
