@@ -37,6 +37,9 @@ public class VentanaRuleta extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private Ruleta ruleta;
 	private JTable tablaNumeros;
+	// Mostrar cantidad total a apostar 
+	private JTextField txtCantidad;
+	private JLabel labelCosteTotal;
 
 	public VentanaRuleta(Casino casino, Jugador jugador) {
 		this.ruleta = casino.getRuleta();
