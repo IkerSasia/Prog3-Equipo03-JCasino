@@ -75,12 +75,6 @@ public class Ruleta extends Juego{
         numerosApostados.clear();
     }
 
-
-	@Override
-	public double jugar(double cantidadApostada, Jugador jugador) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
 	
 	public double calcularCosteTotal(double cantidad) {
         if (!numerosApostados.isEmpty()) {
@@ -128,4 +122,13 @@ public class Ruleta extends Juego{
 	        return obtenerColor(numeroGanador);
 	    }
 	
+	 @Override
+		public double jugar(double cantidadApostada, Jugador jugador) {
+		 if (numerosApostados.isEmpty() && colorApostado.isEmpty()) {
+	            throw new IllegalStateException(
+	                    "Selecciona números o elige un color."
+	            );
+	        }
+		 return 0;
+		}
 }
