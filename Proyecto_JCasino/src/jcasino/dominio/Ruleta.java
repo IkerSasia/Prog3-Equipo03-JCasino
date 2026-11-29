@@ -31,6 +31,11 @@ public class Ruleta extends Juego{
         return new ArrayList<Integer>(numerosApostados);
     }
 	
+	//--------------------------------------------------------------//
+	//					FUNCIONAMIENTO DEL JUEGO					//
+	//--------------------------------------------------------------//
+
+	
 	 // Elegir un color elimina la selección de números.
 	public void setColorApostado(String color) {
 		 if (!"ROJO".equals(color)
@@ -89,12 +94,30 @@ public class Ruleta extends Juego{
         return 0;
     }
 	
+	// Hacer que los colores no funcionen por par e impar 
 	
+	 public static String obtenerColor(int numero) {
+	        if (numero < 0 || numero > 36) {
+	            throw new IllegalArgumentException("Número no válido.");
+	        }
 
-	//--------------------------------------------------------------//
-	//					FUNCIONAMIENTO DEL JUEGO					//
-	//--------------------------------------------------------------//
+	        if (numero == 0) {
+	            return "VERDE";
+	        }
 
+	        int[] rojos = {
+	                1, 3, 5, 7, 9, 12, 14, 16, 18,
+	                19, 21, 23, 25, 27, 30, 32, 34, 36
+	        };
+
+	        for (int rojo : rojos) {
+	            if (numero == rojo) {
+	                return "ROJO";
+	            }
+	        }
+
+	        return "NEGRO";
+	    }
 	
 	
 }
