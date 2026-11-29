@@ -297,6 +297,62 @@ public class VentanaRuleta extends JFrame {
 	            }
 	        }
 	    });
+	    
+	 // Como se pinta cada casilla.
+	    tablaNumeros.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+	    	 @Override
+	    	 public Component getTableCellRendererComponent(
+    	            JTable tabla, Object valor, boolean seleccionada,
+    	            boolean foco, int fila, int columna) {
+	    		 
+	    		 super.getTableCellRendererComponent(
+	    	                tabla, valor, seleccionada, foco, fila, columna
+	    	     );
+	    		 
+	    		 setHorizontalAlignment(SwingConstants.CENTER);
+	    	     setBorder(BorderFactory.createLineBorder(Color.WHITE));
+	    	     setForeground(Color.WHITE);
+	    		 
+	    	     // Devolvemos la celda vacia por los huecos de al lado del 0
+	    	     if (valor == null) {
+	    	            setText("");
+	    	            setBackground(new Color(46, 139, 87));
+	    	            return this;
+	    	        }
+
+	    	        int numero = (Integer) valor;
+
+	    	        // Comprobamos si el numero esta en la lista de apuestas
+	    	        if (ruleta.estaSeleccionado(numero)) {
+	    	        	
+	    	        	// Ponemos un color amarillo al fondo de los numeros seleccionados para la apuesta
+	    	            setBackground(Color.YELLOW);
+	    	            setForeground(Color.BLACK);
+
+	    	        } else {
+
+	    	        	// Si no esta seleccionado miramos el color que tiene
+	    	            String color = Ruleta.obtenerColor(numero);
+
+	    	            // Los numeros no seleccionados, los pintamos con su color correspondiente
+	    	            if (color.equals("ROJO")) {
+	    	                setBackground(new Color(190, 35, 45));
+	    	            } else if (color.equals("NEGRO")) {
+	    	                setBackground(Color.BLACK);
+	    	            } else {
+	    	                setBackground(new Color(0, 100, 0));
+	    	            }
+	    	        }
+	    		 
+	    	        
+	    	        return this;
+	    		 
+	    	 }
+	    		 
+	    	 
+	    });
+	            	
+	            
 
 	    JScrollPane scroll = new JScrollPane(tablaNumeros); // Scrollpanel por si no cabe
 	    scroll.setPreferredSize(new Dimension(600, 105));
