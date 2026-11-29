@@ -15,13 +15,18 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
 import javax.swing.JOptionPane;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 import jcasino.dominio.Casino;
 import jcasino.dominio.Jugador;
+import jcasino.dominio.Movimiento;
 
 public class VentanaSaldo extends JFrame {
 
@@ -53,6 +58,10 @@ public class VentanaSaldo extends JFrame {
 	private JButton botonRetirar;
 	private JButton botonVolver;
 	
+	// Tabla del historial
+	private JTable tablaHistorial;
+	private DefaultTableModel modeloHistorial;
+	
 	
 	// Constructor
 	public VentanaSaldo(Casino casino, Jugador jugador) {
@@ -68,6 +77,7 @@ public class VentanaSaldo extends JFrame {
 
 	    configurarEventos();
 	    actualizarSaldo();
+	    actualizarHistorial();
 
 	    setVisible(true);
 	}
@@ -184,25 +194,43 @@ public class VentanaSaldo extends JFrame {
 	private JPanel crearPanelHistorial() {
 
 	    JPanel panelHistorial = new JPanel(new BorderLayout(10, 10));
-
+	    
 	    panelHistorial.setBackground(COLOR_PANEL);
-
-	    panelHistorial.setBorder(
-	        BorderFactory.createEmptyBorder(15, 15, 15, 15)
-	    );
-
+	    
+	    panelHistorial.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+	    
 	    JLabel titulo = new JLabel("Historial de movimientos");
 	    titulo.setForeground(Color.WHITE);
 	    titulo.setFont(FUENTE_TITULO);
-
-	    JLabel mensaje = new JLabel("Historial pendiente de incorporar");
-	    mensaje.setForeground(Color.WHITE);
-	    mensaje.setFont(FUENTE_NORMAL);
-	    mensaje.setHorizontalAlignment(JLabel.CENTER);
-
+	    
+	    //Columnas de la tabla
+	    String[] columnas = {
+	    		"Fecha", "Tipo", "Juego", "Importe", "Saldo posterior"
+	    };
+	    
+	    //Modelo de la tabla
+	    modeloHistorial = new DefaultTableModel(columnas, 0) {
+	    	
+	    	@Override
+	    	public boolean isCellEditable(int fila, int columna) {
+	    		return false;
+	    	}
+	    };
+	    
+	    //Crear la tabla
+	    tablaHistorial = new JTable(modeloHistorial);
+	    
+	    tablaHistorial.setFont(FUENTE_NORMAL);
+	    tablaHistorial.setRowHeight(25);
+	    tablaHistorial.setBackground(COLOR_PANEL);
+	    tablaHistorial.setForeground(Color.WHITE);
+	    
+	    //Panel con barra de desplazamiento
+	    JScrollPane scroll = new JScrollPane(tablaHistorial);
+	    
 	    panelHistorial.add(titulo, BorderLayout.NORTH);
-	    panelHistorial.add(mensaje, BorderLayout.CENTER);
-
+	    panelHistorial.add(scroll, BorderLayout.CENTER);
+	    
 	    return panelHistorial;
 	}
 
@@ -323,6 +351,8 @@ public class VentanaSaldo extends JFrame {
 		
 		try {
 			casino.guardarMovimiento(jugador, tipo, null, importe, "Operacion realizada correctamente");
+			
+			actualizarHistorial();
 		} catch (SQLException ex) {
 			mostrarError("Saldo guardado, pero no se ha podido registrar el movimiento");
 		}
@@ -379,6 +409,32 @@ public class VentanaSaldo extends JFrame {
 	    labelSaldo.setText(
 	        String.format("%.2f €", jugador.getSaldo())
 	    );
+	}
+	
+	// Recuperar los movimientos de la BD y actualizar la tabla
+	private void actualizarHistorial() {
+		
+		try {
+			ArrayList<Movimiento> movimientos =
+					casino.obtenerMovimientos(jugador);
+			
+			modeloHistorial.setRowCount(0);
+			
+			for (Movimiento movimiento : movimientos) {
+				
+				Object[] fila = {
+						movimiento.getFecha(),
+						movimiento.getTipo(),
+						movimiento.getJuego(),
+						String.format("%+.2f €", movimiento.getImporte()),
+						String.format("%.2f €", movimiento.getSaldoPosterior())
+				};
+				
+				modeloHistorial.addRow(fila);
+			}
+		} catch (SQLException ex) {
+			mostrarError("No se ha podido cargar el historial");
+		}
 	}
 
 	// Mostrar mensajes error

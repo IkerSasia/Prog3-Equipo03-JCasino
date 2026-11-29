@@ -184,27 +184,12 @@ public class Casino {
 		}
 	}
 	
-	
+	// Obtener el historial de movimientos de un jugador
+	public ArrayList<Movimiento> obtenerMovimientos(Jugador jugador)
+	        throws SQLException {
 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+	    return bd.obtenerMovimientos(jugador.getNombreUsuario());
+	}
 	
 	
 	
