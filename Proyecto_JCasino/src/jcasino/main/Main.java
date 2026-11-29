@@ -25,7 +25,9 @@ public class Main {
 			
 			bd.crearTablas();
 			System.out.println("Tablas creadas correctamente");
-				
+			
+			bd.anadirTipoUsuario();
+			System.out.println("Columna tipo añadida correctamente");
 			
 			bd.desconectar();
 			System.out.println("Conexión cerrada correctamente");
