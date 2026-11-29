@@ -246,6 +246,50 @@ public class VentanaBlackjack extends JFrame{
 		setVisible(true);
 	}	
 	
+	// Borra las cartas anteriores del panel y dibuja las de la mano actual
+	private void actualizarCartas(JPanel panelCartas, ArrayList<Carta> mano, boolean ocultarSegunda) {
+		panelCartas.removeAll();
+		for (int i = 0; i < mano.size(); i++) {
+			if (ocultarSegunda && i == 1) {
+				panelCartas.add(crearCartaOculta());
+			} else {
+				panelCartas.add(crearCartaVisual(mano.get(i)));
+			}
+		}
+		panelCartas.revalidate();
+		panelCartas.repaint();
+	}
+	
+	
+	private JPanel crearCartaVisual(Carta carta) {
+		JPanel panelCarta = new JPanel(new BorderLayout());
+		panelCarta.setPreferredSize(new Dimension(70, 95));
+		panelCarta.setBackground(Color.WHITE);
+		panelCarta.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+
+		Color colorTexto = carta.esRojo() ? new Color(200, 30, 30) : Color.BLACK;
+
+		JLabel labelArriba = new JLabel(carta.getValor());
+		labelArriba.setFont(new Font("Segoe UI", Font.BOLD, 14));
+		labelArriba.setForeground(colorTexto);
+		labelArriba.setBorder(BorderFactory.createEmptyBorder(2, 6, 0, 0));
+
+		JLabel labelPalo = new JLabel(carta.getPalo(), SwingConstants.CENTER);
+		labelPalo.setFont(new Font("Segoe UI", Font.BOLD, 28));
+		labelPalo.setForeground(colorTexto);
+
+		JLabel labelAbajo = new JLabel(carta.getValor(), SwingConstants.RIGHT);
+		labelAbajo.setFont(new Font("Segoe UI", Font.BOLD, 14));
+		labelAbajo.setForeground(colorTexto);
+		labelAbajo.setBorder(BorderFactory.createEmptyBorder(0, 0, 2, 6));
+
+		panelCarta.add(labelArriba, BorderLayout.NORTH);
+		panelCarta.add(labelPalo, BorderLayout.CENTER);
+		panelCarta.add(labelAbajo, BorderLayout.SOUTH);
+
+		return panelCarta;
+	}
+	
 	
 	private JPanel crearCartaOculta() {
 		JPanel panelCarta = new JPanel(new BorderLayout());
