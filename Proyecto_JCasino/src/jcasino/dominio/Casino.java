@@ -16,7 +16,7 @@ public class Casino {
 	
 	private void cargarJuegosPorDefecto() {
 		this.listaJuegos.add(new Slot("Tragaperras", 2.0));
-		this.listaJuegos.add(new Ruleta("Ruleta", 5.0));
+		this.listaJuegos.add(new Ruleta("Ruleta", 1.0));
 		this.listaJuegos.add(new Blackjack("Blackjack", 2.0));
 	}
 	
