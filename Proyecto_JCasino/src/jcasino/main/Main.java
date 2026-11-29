@@ -28,7 +28,7 @@ public class Main {
 			bd.crearTablas();
 			System.out.println("Tablas creadas correctamente");
 			
-			Usuario recuperado = bd.buscarUsuario("admin");
+			Usuario recuperado = bd.buscarUsuario("iker");
 
 			if (recuperado != null) {
 
