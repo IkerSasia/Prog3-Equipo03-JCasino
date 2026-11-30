@@ -99,8 +99,10 @@ public class VentanaMenuJuegos extends JFrame {
 		JPanel panelCerrarSesion = new JPanel();
 		panelCerrarSesion.setBackground(colorFondo);
 		panelCerrarSesion.setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
-		panelCerrarSesion.add(botonCerrarSesion);
+		
 		panelCerrarSesion.add(botonSaldo);
+		panelCerrarSesion.add(botonCerrarSesion);
+		
 		add(panelCerrarSesion, BorderLayout.SOUTH);
 		
 		
