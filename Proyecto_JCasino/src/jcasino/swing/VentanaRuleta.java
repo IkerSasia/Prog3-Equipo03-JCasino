@@ -203,6 +203,10 @@ public class VentanaRuleta extends JFrame {
 		JPanel panelSur = new JPanel(new FlowLayout(FlowLayout.CENTER, 30, 20));
 		panelSur.setBackground(colorFondo);
 
+		JLabel labelSaldo = new JLabel(String.format("Saldo actual: %.2f €", jugador.getSaldo()));
+		labelSaldo.setForeground(colorTexto);
+		labelSaldo.setFont(fuenteNormal);
+		
 		JButton botonVolver = new JButton("SALIR");
 		botonVolver.setFont(new Font("Segoe UI", Font.BOLD, 14));
 		botonVolver.setBackground(new Color(180, 50, 50));
@@ -239,6 +243,7 @@ public class VentanaRuleta extends JFrame {
 					double costeTotal = ruleta.calcularCosteTotal(apuesta);
 
 					double premio = ruleta.jugar(apuesta, jugador);
+					labelSaldo.setText(String.format("Saldo actual: %.2f €", jugador.getSaldo()));
 
 					casino.guardarResultadoJuego(jugador, "Ruleta",
 					        saldoAnterior, costeTotal, premio,
@@ -272,7 +277,8 @@ public class VentanaRuleta extends JFrame {
 
 			}
 		});
-
+		
+		panelSur.add(labelSaldo);
 		panelSur.add(botonGirar);
 		panelSur.add(botonVolver);
 
