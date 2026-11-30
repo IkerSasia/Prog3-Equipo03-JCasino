@@ -151,8 +151,10 @@ public class Casino {
 	
 	
 	//Método para actualizar el saldo de los jugadores siendo Admin
-	public boolean actualizarSaldoJugador(String nombreUsuario, double nuevoSaldo) throws SQLException {
-		if (!Double.isFinite(nuevoSaldo) || nuevoSaldo < 0) {
+	public boolean actualizarSaldoJugador(String nombreUsuario,
+	        double nuevoSaldo) throws SQLException {
+
+	    if (!Double.isFinite(nuevoSaldo) || nuevoSaldo < 0) {
 	        throw new IllegalArgumentException("El saldo no es válido");
 	    }
 
@@ -162,9 +164,18 @@ public class Casino {
 
 	        Jugador jugador = (Jugador) usuario;
 
+	        double saldoAnterior = jugador.getSaldo();
+	        double diferencia = nuevoSaldo - saldoAnterior;
+
+	        if (diferencia == 0) {
+	            return true;
+	        }
+
 	        jugador.setSaldo(nuevoSaldo);
 
-	        guardarSaldo(jugador);
+	        guardarOperacion(jugador, "AJUSTE_ADMIN", null,
+	                diferencia, "Saldo modificado por el administrador",
+	                saldoAnterior);
 
 	        sincronizarUsuario(jugador);
 
