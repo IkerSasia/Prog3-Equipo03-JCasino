@@ -207,17 +207,20 @@ public class Casino {
 	}
 	
 	// Guardar una operacion economica completa
-	public void guardarOperacion(Jugador jugador, String juego,
-			double saldoAnterior, double costeTotal, double premio,
-			String detalle) throws SQLException {
-		
-		try {
-			bd.guardarResultadoJuego(jugador, juego, saldoAnterior, costeTotal, premio, detalle);
-			
-		} catch (SQLException ex) {
-			jugador.setSaldo(saldoAnterior);
-			throw ex;
-		}
+	public void guardarOperacion(Jugador jugador, String tipo,
+	        String juego, double importe, String detalle,
+	        double saldoAnterior) throws SQLException {
+
+	    try {
+
+	        bd.guardarSaldoYMovimiento(jugador, tipo,
+	                juego, importe, detalle);
+
+	    } catch (SQLException ex) {
+
+	        jugador.setSaldo(saldoAnterior);
+	        throw ex;
+	    }
 	}
 	
 	// Guardar el resultado de una partida
@@ -226,25 +229,14 @@ public class Casino {
 	        String detalle) throws SQLException {
 
 	    try {
-	        guardarSaldo(jugador);
+
+	        bd.guardarResultadoJuego(jugador, juego,
+	                saldoAnterior, costeTotal, premio, detalle);
 
 	    } catch (SQLException ex) {
+
 	        jugador.setSaldo(saldoAnterior);
 	        throw ex;
-	    }
-
-	    // Registrar la apuesta
-	    if (bd.guardarMovimiento(jugador, "APUESTA", juego,
-	            -costeTotal, detalle, saldoAnterior - costeTotal) == 0) {
-
-	        throw new SQLException("No se ha podido guardar la apuesta");
-	    }
-
-	    // Registrar el premio, si existe
-	    if (premio > 0) {
-
-	        guardarMovimiento(jugador, "PREMIO", juego,
-	                premio, detalle);
 	    }
 	}
 	
