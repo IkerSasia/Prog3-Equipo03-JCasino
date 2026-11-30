@@ -12,6 +12,7 @@ import java.awt.event.WindowEvent;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -56,7 +57,7 @@ public class VentanaSaldo extends JFrame {
 
 	// Etiquetas
 	private JLabel labelSaldo;
-
+	
 	// Campos de texto
 	private JTextField txtCantidad;
 
@@ -72,6 +73,15 @@ public class VentanaSaldo extends JFrame {
 	// Formato de fecha
 	private static final DateTimeFormatter FORMATO_FECHA =
 			DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+	
+	// Filtros del historial
+	private JComboBox<String> comboTipo;
+	private JComboBox<String> comboJuego;
+	private JButton botonLimpiarFiltros;
+	private JLabel labelMovimientos;
+	
+	// Movimientos de la bd
+	private ArrayList<Movimiento> movimientosHistorial = new ArrayList<Movimiento>();
 	
 	
 	// Constructor
@@ -205,7 +215,7 @@ public class VentanaSaldo extends JFrame {
 	private JPanel crearPanelHistorial() {
 
 	    JPanel panelHistorial = new JPanel(new BorderLayout(10, 10));
-	    
+	
 	    panelHistorial.setBackground(COLOR_PANEL);
 	    
 	    panelHistorial.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
@@ -241,10 +251,62 @@ public class VentanaSaldo extends JFrame {
 	    JScrollPane scroll = new JScrollPane(tablaHistorial);
 	    scroll.getViewport().setBackground(COLOR_PANEL);
 	    
-	    panelHistorial.add(titulo, BorderLayout.NORTH);
+	    JPanel panelSuperior = new JPanel(new BorderLayout(0, 5));
+	    panelSuperior.setBackground(COLOR_PANEL);
+
+	    panelSuperior.add(titulo, BorderLayout.NORTH);
+	    panelSuperior.add(crearPanelFiltros(), BorderLayout.CENTER);
+
+	    labelMovimientos = new JLabel();
+	    labelMovimientos.setForeground(Color.WHITE);
+	    labelMovimientos.setFont(FUENTE_NORMAL);
+
+	    panelHistorial.add(panelSuperior, BorderLayout.NORTH);
 	    panelHistorial.add(scroll, BorderLayout.CENTER);
-	    
+	    panelHistorial.add(labelMovimientos, BorderLayout.SOUTH);
+
 	    return panelHistorial;
+	}
+	
+	// Panel para filtrar los movimiento
+	private JPanel crearPanelFiltros() {
+		JPanel panelFiltros = new JPanel (new FlowLayout(FlowLayout.LEFT, 10, 5));
+		
+		panelFiltros.setBackground(COLOR_PANEL);
+		
+		JLabel labelTipo = new JLabel("Tipo:");
+		labelTipo.setForeground(Color.WHITE);
+		labelTipo.setFont(FUENTE_NORMAL);
+		
+		JLabel labelJuego = new JLabel("Juego:");
+	    labelJuego.setForeground(Color.WHITE);
+	    labelJuego.setFont(FUENTE_NORMAL);
+		
+		String[] tipos =  {
+				"Todos", "RECARGA", "RETIRADA",
+				"APUESTA", "PREMIO", "AJUSTE_ADMIN"
+		};
+		
+		String[] juegos = {
+				"Todos", "Ruleta", "Slot",
+				"Blackjack", "Sin juego"
+		};
+		
+		comboTipo = new JComboBox<String>(tipos);
+		comboJuego = new JComboBox<String>(juegos);
+		
+		comboTipo.setFont(FUENTE_NORMAL);
+		comboJuego.setFont(FUENTE_NORMAL);
+		
+		botonLimpiarFiltros = crearBoton("Limpiar filtros");
+		
+		panelFiltros.add(labelTipo);
+	    panelFiltros.add(comboTipo);
+	    panelFiltros.add(labelJuego);
+	    panelFiltros.add(comboJuego);
+	    panelFiltros.add(botonLimpiarFiltros);
+
+	    return panelFiltros;
 	}
 
 	// Panel inferior para volver al menú
@@ -283,6 +345,16 @@ public class VentanaSaldo extends JFrame {
 		botonRecargar.addActionListener(e -> recargarSaldo());
 		botonRetirar.addActionListener(e -> retirarSaldo());
 		botonVolver.addActionListener(e -> volverAlMenu());
+
+		// Eventos de los filtros
+		comboTipo.addActionListener(e -> filtrarHistorial());
+		comboJuego.addActionListener(e -> filtrarHistorial());
+
+		botonLimpiarFiltros.addActionListener(e -> {
+
+		    comboTipo.setSelectedIndex(0);
+		    comboJuego.setSelectedIndex(0);
+		});
 
 		addWindowListener(new WindowAdapter() {
 			@Override
@@ -419,28 +491,64 @@ public class VentanaSaldo extends JFrame {
 	
 	// Recuperar los movimientos de la BD y actualizar la tabla
 	private void actualizarHistorial() {
-		
-		try {
-			ArrayList<Movimiento> movimientos =
-					casino.obtenerMovimientos(jugador);
-			
-			modeloHistorial.setRowCount(0);
-			
-			for (Movimiento movimiento : movimientos) {
-				
-				Object[] fila = {
-						formatearFecha(movimiento.getFecha()),
-						movimiento.getTipo(),
-						movimiento.getJuego(),
-						String.format("%+.2f €", movimiento.getImporte()),
-						String.format("%.2f €", movimiento.getSaldoPosterior())
-				};
-				
-				modeloHistorial.addRow(fila);
-			}
-		} catch (SQLException ex) {
-			mostrarError("No se ha podido cargar el historial");
-		}
+
+	    try {
+
+	        movimientosHistorial = casino.obtenerMovimientos(jugador);
+
+	        filtrarHistorial();
+
+	    } catch (SQLException ex) {
+
+	        mostrarError("No se ha podido cargar el historial");
+	    }
+	}
+	
+	// Filtrar los movimientos que aparecen en la tabla
+	private void filtrarHistorial() {
+
+	    String tipoSeleccionado = (String) comboTipo.getSelectedItem();
+	    String juegoSeleccionado = (String) comboJuego.getSelectedItem();
+
+	    modeloHistorial.setRowCount(0);
+
+	    for (Movimiento movimiento : movimientosHistorial) {
+
+	        // Comprobar el filtro de tipo
+	        if (!"Todos".equals(tipoSeleccionado)
+	                && !tipoSeleccionado.equals(movimiento.getTipo())) {
+
+	            continue;
+	        }
+
+	        // Comprobar el filtro de juego
+	        if ("Sin juego".equals(juegoSeleccionado)) {
+
+	            if (movimiento.getJuego() != null) {
+	                continue;
+	            }
+
+	        } else if (!"Todos".equals(juegoSeleccionado)
+	                && !juegoSeleccionado.equals(movimiento.getJuego())) {
+
+	            continue;
+	        }
+
+	        Object[] fila = {
+	                formatearFecha(movimiento.getFecha()),
+	                movimiento.getTipo(),
+	                movimiento.getJuego(),
+	                String.format("%+.2f €", movimiento.getImporte()),
+	                String.format("%.2f €", movimiento.getSaldoPosterior())
+	        };
+
+	        modeloHistorial.addRow(fila);
+	    }
+
+	    labelMovimientos.setText(
+	            "Mostrando " + modeloHistorial.getRowCount()
+	            + " de " + movimientosHistorial.size()
+	            + " movimientos");
 	}
 	
 	// Convertir la fecha de BD en legible
