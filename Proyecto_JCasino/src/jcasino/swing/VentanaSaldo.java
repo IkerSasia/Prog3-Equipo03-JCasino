@@ -2,6 +2,7 @@ package jcasino.swing;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -18,10 +19,14 @@ import javax.swing.JPasswordField;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JOptionPane;
 
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 
 import jcasino.dominio.Casino;
@@ -41,6 +46,8 @@ public class VentanaSaldo extends JFrame {
 	private static final Color COLOR_BOTON = new Color(40, 120, 80);
 	private static final Color COLOR_PANEL = new Color(45, 45, 45);
 	private static final Color COLOR_DORADO = new Color(212, 175, 55);
+	private static final Color COLOR_POSITIVO = new Color(102, 204, 136);
+	private static final Color COLOR_NEGATIVO = new Color(239, 102, 102);
 
 	// Fuentes de la ventana
 	private static final Font FUENTE_NORMAL = new Font("Segoe UI", Font.PLAIN, 14);
@@ -61,6 +68,10 @@ public class VentanaSaldo extends JFrame {
 	// Tabla del historial
 	private JTable tablaHistorial;
 	private DefaultTableModel modeloHistorial;
+	
+	// Formato de fecha
+	private static final DateTimeFormatter FORMATO_FECHA =
+			DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 	
 	
 	// Constructor
@@ -224,9 +235,11 @@ public class VentanaSaldo extends JFrame {
 	    tablaHistorial.setRowHeight(25);
 	    tablaHistorial.setBackground(COLOR_PANEL);
 	    tablaHistorial.setForeground(Color.WHITE);
+	    tablaHistorial.setDefaultRenderer(Object.class, new RendererHistorial());
 	    
 	    //Panel con barra de desplazamiento
 	    JScrollPane scroll = new JScrollPane(tablaHistorial);
+	    scroll.getViewport().setBackground(COLOR_PANEL);
 	    
 	    panelHistorial.add(titulo, BorderLayout.NORTH);
 	    panelHistorial.add(scroll, BorderLayout.CENTER);
@@ -416,7 +429,7 @@ public class VentanaSaldo extends JFrame {
 			for (Movimiento movimiento : movimientos) {
 				
 				Object[] fila = {
-						movimiento.getFecha(),
+						formatearFecha(movimiento.getFecha()),
 						movimiento.getTipo(),
 						movimiento.getJuego(),
 						String.format("%+.2f €", movimiento.getImporte()),
@@ -429,6 +442,19 @@ public class VentanaSaldo extends JFrame {
 			mostrarError("No se ha podido cargar el historial");
 		}
 	}
+	
+	// Convertir la fecha de BD en legible
+	private String formatearFecha(String fecha) {
+		
+		try {
+			LocalDateTime fechaMovimiento = LocalDateTime.parse(fecha);
+			
+			return fechaMovimiento.format(FORMATO_FECHA);
+		} catch (DateTimeParseException ex) {
+			
+			return fecha;
+		}
+	}
 
 	// Mostrar mensajes error
 	private void mostrarError(String mensaje) {
@@ -439,6 +465,54 @@ public class VentanaSaldo extends JFrame {
 	private void volverAlMenu() {
 		new VentanaMenuJuegos(casino, jugador);
 		dispose();
+	}
+	
+	
+	//Render para el historial
+	private class RendererHistorial extends DefaultTableCellRenderer {
+		
+		private static final long serialVersionUID = 1L;
+		
+		@Override
+		public Component getTableCellRendererComponent(
+				JTable tabla, Object valor, boolean seleccionado,
+				boolean foco, int fila, int columna) {
+			
+			super.getTableCellRendererComponent(tabla, valor, seleccionado, foco, fila, columna);
+			
+			setFont(FUENTE_NORMAL);
+			setForeground(Color.WHITE);
+			
+			if (!seleccionado) {
+				setBackground(COLOR_PANEL);
+			}
+			
+			//Columna del importe
+			if (columna == 3 && valor != null) {
+				String importe = valor.toString();
+				
+				if (importe.startsWith("+")) {
+					setForeground(COLOR_POSITIVO);
+				} else if (importe.startsWith("-")) {
+					setForeground(COLOR_NEGATIVO);
+				}
+			}
+			
+			//Columna del tipo de movimiento
+			if (columna == 1 && "AJUSTE_ADMIN".equals(valor)) {
+				
+				setForeground(COLOR_DORADO);
+			}
+			
+			//Alinear los importe y saldos a la derecha+
+			if (columna == 3 || columna == 4) {
+				setHorizontalAlignment(JLabel.RIGHT);
+			} else {
+				setHorizontalAlignment(JLabel.LEFT);
+			}
+			
+			return this;
+		}
 	}
 
 }
