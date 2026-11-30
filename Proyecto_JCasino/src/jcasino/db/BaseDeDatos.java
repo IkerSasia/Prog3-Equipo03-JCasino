@@ -317,4 +317,30 @@ public class BaseDeDatos {
 
 	    return movimientos;
 	}
+	
+	//Guardar el saldo y el movimiento en la misma transaccion
+	public void guardarSaldoYMovimiento(Jugador jugador, String tipo,
+				String juego, double importe, String detalle) throws SQLException {
+		
+		conn.setAutoCommit(false);
+		
+		try {
+			
+			if (actualizarSaldo(jugador) == 0) {
+				throw new SQLException("No se ha podido actualizar el saldo");
+			}
+			
+			if (guardarMovimiento(jugador, tipo, juego, importe, detalle) == 0) {
+				throw new SQLException("No se ha podido guardar el movimiento");
+				
+			}
+			
+			conn.commit();
+		} catch (SQLException ex) {
+			conn.rollback();
+			throw ex;
+		} finally {
+			conn.setAutoCommit(true);
+		}
+	}
 }

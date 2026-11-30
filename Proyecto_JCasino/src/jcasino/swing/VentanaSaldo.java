@@ -336,25 +336,18 @@ public class VentanaSaldo extends JFrame {
 	private void guardarOperacion(String tipo, double importe, double saldoAnterior) {
 		
 		try {
-			casino.guardarSaldo(jugador);
-		
+			
+			casino.guardarOperacion(jugador, tipo, null, importe, "Operacion de saldo", saldoAnterior);
+			
+			actualizarSaldo();
+			actualizarHistorial();
+			
+			txtCantidad.setText("");
+			
 		} catch (SQLException ex) {
-			jugador.setSaldo(saldoAnterior);
 			actualizarSaldo();
 			
-			mostrarError("No se ha podido guardar el saldo");
-			return;
-		}
-		
-		actualizarSaldo();
-		txtCantidad.setText("");
-		
-		try {
-			casino.guardarMovimiento(jugador, tipo, null, importe, "Operacion realizada correctamente");
-			
-			actualizarHistorial();
-		} catch (SQLException ex) {
-			mostrarError("Saldo guardado, pero no se ha podido registrar el movimiento");
+			mostrarError("No se ha podido completar la operación");
 		}
 	}
 
