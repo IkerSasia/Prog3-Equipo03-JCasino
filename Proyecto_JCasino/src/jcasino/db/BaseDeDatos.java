@@ -343,4 +343,44 @@ public class BaseDeDatos {
 			conn.setAutoCommit(true);
 		}
 	}
+	
+	//Guardar el resultado completo de una partida
+	
+	public void guardarResultadoJuego(Jugador jugador, String juego,
+				double saldoAnterior, double costeTotal, double premio,
+				String detalle	) throws SQLException {
+		
+		conn.setAutoCommit(false);
+		
+		try {
+			
+			//Actualizar saldo
+			if (actualizarSaldo(jugador) == 0) {
+				throw new SQLException("No se ha podido actualizar el saldo");
+				
+			}
+			
+			//Registrar apuesta
+			if (guardarMovimiento(jugador, "APUESTA", juego, -costeTotal, 
+					detalle, saldoAnterior - costeTotal) == 0 ) {
+				throw new SQLException("No se ha podido guardar la apuesta");
+			}
+			
+			//Registrar el premio
+			if (premio > 0) {
+				
+				if (guardarMovimiento(jugador, "PREMIO", juego, premio, detalle) == 0) {
+					throw new SQLException("No se ha podido guardar el premio");
+				}
+			}
+			
+			conn.commit();
+			
+		} catch (SQLException ex) {
+			conn.rollback();
+			throw ex;
+		} finally {
+			conn.setAutoCommit(true);
+		}
+	}
 }
