@@ -11,7 +11,6 @@ import jcasino.dominio.Administrador;
 import jcasino.dominio.Casino;
 import jcasino.dominio.Jugador;
 import jcasino.swing.VentanaInicioSesion;
-import jcasino.dominio.Usuario;
 
 public class Main {
 
