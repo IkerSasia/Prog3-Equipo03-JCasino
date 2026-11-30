@@ -65,7 +65,7 @@ public class VentanaSlot extends JFrame {
 		Font fuenteTitulo = new Font("Segoe UI", Font.BOLD, 20);
 
 		//Borramos la fuente slot pq ya no hay numeros, ahora son imagenes
-		Font fuenteBotones = new Font("Segoe UI", Font.PLAIN, 14);
+		Font fuenteBotones = new Font("Segoe UI", Font.BOLD, 14);
 
 		
 		
@@ -90,7 +90,7 @@ public class VentanaSlot extends JFrame {
 		//PANEL CENTRAL - RODILLOS 
 		JPanel panelCentro = new JPanel();
 		panelCentro.setBackground(colorFondo);
-		panelCentro.setBorder(BorderFactory.createEmptyBorder(20,40,20,40));
+		panelCentro.setBorder(BorderFactory.createEmptyBorder(70,20,20,20));
 		panelCentro.setLayout(new BorderLayout());
 		
 		//Creamos un panel con GridLayout (1 fila, 3 columnas, 15 de separación) para contener las 3 imágenes
@@ -112,7 +112,7 @@ public class VentanaSlot extends JFrame {
 		panelRodillos.add(labelRanura3);
 		
 		
-		JPanel contenedorRodillos = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 40));
+		JPanel contenedorRodillos = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 25));
 		contenedorRodillos.setBackground(colorFondo);
 		contenedorRodillos.add(panelRodillos);
 
@@ -155,6 +155,7 @@ public class VentanaSlot extends JFrame {
 		tablaPremios.setBackground(new Color(35,35,35)); //color de fondo gris oscuro a las celdas de la tabla
 		tablaPremios.setForeground(Color.WHITE); //texto de las celdas en color blanco
 		tablaPremios.setFont(new Font("Segoe UI", Font.PLAIN, 12)); 
+		tablaPremios.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
 		tablaPremios.getTableHeader().setBackground(new Color(25, 25, 25)); //color de fondo de la cabecera de columnas, tono aún más oscuro
 		tablaPremios.getTableHeader().setForeground(Color.YELLOW); //texto de las cabeceras en amarillo para destacar los títulos de columna
 		tablaPremios.getTableHeader().setReorderingAllowed(false); // Impedimos que el usuario arrastre y cambie el orden de las columnas
@@ -167,8 +168,9 @@ public class VentanaSlot extends JFrame {
 		scrollTabla.setBackground(colorFondo);
 		scrollTabla.getViewport().setBackground(colorFondo);
 
-		JPanel panelDerecha = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 10));
+		JPanel panelDerecha = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 70));
 		panelDerecha.setBackground(colorFondo);
+		panelDerecha.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 20));
 		panelDerecha.add(scrollTabla);
 
 		// Añadimos el contenedor con la tabla al lado derecho de la ventana (BorderLayout.EAST)
@@ -201,7 +203,7 @@ public class VentanaSlot extends JFrame {
 		panelInferior.setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
 		
 		JButton botonGirar = new JButton("GIRAR SLOT");
-		JButton botonVolver = new JButton("VOLVER AL MENÚ");
+		JButton botonVolver = new JButton("SALIR");
 		
 		//Aplicamos el mismo diseño de colores a los botones
 		botonGirar.setBackground(new Color(70, 70, 70));
