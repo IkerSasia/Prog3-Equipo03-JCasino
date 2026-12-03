@@ -109,7 +109,7 @@ public class VentanaSaldo extends JFrame {
 	private void configurarVentana() {
 
 	    setTitle("JCasino - Gestión de saldo");
-	    setSize(850, 600);
+	    setSize(900, 720);
 	    setLocationRelativeTo(null);
 	    setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
