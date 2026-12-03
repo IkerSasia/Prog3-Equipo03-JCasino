@@ -181,24 +181,19 @@ public class VentanaBlackjack extends JFrame{
 				    blackjack.jugar(apuesta, jugador);
 
 				    try {
-				        casino.guardarSaldo(jugador);
+
+				    	casino.guardarOperacion(jugador, "APUESTA",
+				                "Blackjack", -apuesta,
+				                "Inicio de ronda", saldoAnterior);
 
 				    } catch (SQLException ex) {
-				        jugador.setSaldo(saldoAnterior);
+
 				        blackjack.cancelarRonda();
 
 				        JOptionPane.showMessageDialog(VentanaBlackjack.this,
-				                "No se ha podido guardar el saldo");
+				                "No se ha podido registrar la apuesta");
+
 				        return;
-				    }
-
-				    try {
-				        casino.guardarMovimiento(jugador, "APUESTA",
-				                "Blackjack", -apuesta, "Inicio de ronda");
-
-				    } catch (SQLException ex) {
-				        JOptionPane.showMessageDialog(VentanaBlackjack.this,
-				                "Saldo guardado, pero no se ha registrado la apuesta");
 				    }
 					
 					labelSaldo.setText("Saldo actual: "+ jugador.getSaldo());
@@ -293,29 +288,17 @@ public class VentanaBlackjack extends JFrame{
 								        if (premio > 0) {
 
 								            try {
-								                casino.guardarSaldo(jugador);
+
+								                casino.guardarOperacion(jugador, "PREMIO",
+								                        "Blackjack", premio,
+								                        blackjack.getResultado(), saldoAnterior);
 
 								            } catch (SQLException ex) {
-								                jugador.setSaldo(saldoAnterior);
 
-								                labelCentral.setText("No se ha podido guardar el premio");
-								                labelSaldo.setText("Saldo actual: " + jugador.getSaldo() + " €");
-
-								                botonJugar.setEnabled(true);
-								                botonSalir.setEnabled(true);
+								                labelCentral.setText("Error al guardar el premio");
 
 								                JOptionPane.showMessageDialog(VentanaBlackjack.this,
-								                        "Error al guardar el premio");
-								                return;
-								            }
-
-								            try {
-								                casino.guardarMovimiento(jugador, "PREMIO",
-								                        "Blackjack", premio, blackjack.getResultado());
-
-								            } catch (SQLException ex) {
-								                JOptionPane.showMessageDialog(VentanaBlackjack.this,
-								                        "Saldo guardado, pero no se ha registrado el premio");
+								                        "No se ha podido registrar el premio");
 								            }
 								        }
 

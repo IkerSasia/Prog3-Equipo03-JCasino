@@ -151,8 +151,10 @@ public class Casino {
 	
 	
 	//Método para actualizar el saldo de los jugadores siendo Admin
-	public boolean actualizarSaldoJugador(String nombreUsuario, double nuevoSaldo) throws SQLException {
-		if (!Double.isFinite(nuevoSaldo) || nuevoSaldo < 0) {
+	public boolean actualizarSaldoJugador(String nombreUsuario,
+	        double nuevoSaldo) throws SQLException {
+
+	    if (!Double.isFinite(nuevoSaldo) || nuevoSaldo < 0) {
 	        throw new IllegalArgumentException("El saldo no es válido");
 	    }
 
@@ -162,9 +164,18 @@ public class Casino {
 
 	        Jugador jugador = (Jugador) usuario;
 
+	        double saldoAnterior = jugador.getSaldo();
+	        double diferencia = nuevoSaldo - saldoAnterior;
+
+	        if (diferencia == 0) {
+	            return true;
+	        }
+
 	        jugador.setSaldo(nuevoSaldo);
 
-	        guardarSaldo(jugador);
+	        guardarOperacion(jugador, "AJUSTE_ADMIN", null,
+	                diferencia, "Saldo modificado por el administrador",
+	                saldoAnterior);
 
 	        sincronizarUsuario(jugador);
 
@@ -206,31 +217,37 @@ public class Casino {
 		}
 	}
 	
+	// Guardar una operacion economica completa
+	public void guardarOperacion(Jugador jugador, String tipo,
+	        String juego, double importe, String detalle,
+	        double saldoAnterior) throws SQLException {
+
+	    try {
+
+	        bd.guardarSaldoYMovimiento(jugador, tipo,
+	                juego, importe, detalle);
+
+	    } catch (SQLException ex) {
+
+	        jugador.setSaldo(saldoAnterior);
+	        throw ex;
+	    }
+	}
+	
 	// Guardar el resultado de una partida
 	public void guardarResultadoJuego(Jugador jugador, String juego,
 	        double saldoAnterior, double costeTotal, double premio,
 	        String detalle) throws SQLException {
 
 	    try {
-	        guardarSaldo(jugador);
+
+	        bd.guardarResultadoJuego(jugador, juego,
+	                saldoAnterior, costeTotal, premio, detalle);
 
 	    } catch (SQLException ex) {
+
 	        jugador.setSaldo(saldoAnterior);
 	        throw ex;
-	    }
-
-	    // Registrar la apuesta
-	    if (bd.guardarMovimiento(jugador, "APUESTA", juego,
-	            -costeTotal, detalle, saldoAnterior - costeTotal) == 0) {
-
-	        throw new SQLException("No se ha podido guardar la apuesta");
-	    }
-
-	    // Registrar el premio, si existe
-	    if (premio > 0) {
-
-	        guardarMovimiento(jugador, "PREMIO", juego,
-	                premio, detalle);
 	    }
 	}
 	
